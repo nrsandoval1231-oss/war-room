@@ -12,7 +12,7 @@ The Phase 0 foundation is prepared for owner review. Its starting point is
 | Completed | Proposed constitution, blueprint, policies, organization, research and experiment protocols, mode profiles, intelligence model, contracts, lifecycle, security design, evaluation, integration boundaries and Phase 1 specification. |
 | Verified | Deterministic structural and documentation checks as recorded in the verification report. |
 | Proposed | Institutional architecture and thresholds, transaction and storage choices for the future kernel, and prospective integration contracts. No comparative research quality or calibration result has been measured. |
-| Blocked | Phase 1 execution and foundation freeze are gated on owner ratification. Other blockers, if any, appear in the acceptance matrix. |
+| Blocked | Phase 1 execution and foundation freeze are gated on owner ratification. GitHub-hosted CI is blocked at job admission by an account billing or spending-limit condition. The local deterministic suite passed. |
 | Owner approval pending | Review the foundation and recorded architectural choices, ratify governance and the blueprint, and separately authorize Phase 1. |
 
 Phase 0 contains specifications, synthetic inputs and verification tooling.

@@ -310,6 +310,14 @@
       "evidence": [
         "FOUNDATION-STATUS.md"
       ]
+    },
+    {
+      "gate": "hosted_ci",
+      "status": "blocked",
+      "evidence": [
+        "docs/phase-0/verification.md"
+      ],
+      "reason": "GitHub account billing or spending-limit condition rejected job admission. Local equivalent checks passed."
     }
   ]
 }
