@@ -2,12 +2,4 @@
 
 A persistent institution for evidence-backed research, discovery and strategic intelligence.
 
-## Foundation
-
-Phase 0 establishes governance, organization, methodology, intelligence contracts, security and evaluation before application implementation.
-
-- [Constitution](CONSTITUTION.md)
-- [Blueprint](BLUEPRINT.md)
-- [Agent instructions](AGENTS.md)
-
-No autonomous external actions, deployments or spending are authorized by this repository alone.
+Phase 0: institutional foundation. See [Constitution](CONSTITUTION.md), [Blueprint](BLUEPRINT.md), [Roadmap](ROADMAP.md) and [Agent instructions](AGENTS.md). No external actions or spending are authorized by repository content alone.
