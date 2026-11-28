@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-room.example/schemas/1.0.0/outcome.schema.json",
+  "title": "Outcome",
+  "type": "object",
+  "properties": {
+    "id": {
+      "pattern": "^outcome-[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "mission_ref": {
+      "$ref": "common.schema.json#/$defs/mission_ref"
+    },
+    "decision_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/decision_ref"
+      },
+      "uniqueItems": true
+    },
+    "prediction_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/prediction_ref"
+      },
+      "uniqueItems": true
+    },
+    "observed_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/evidence_ref"
+      },
+      "uniqueItems": true
+    },
+    "metric_or_event": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "result": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "limitations": {
+      "$ref": "common.schema.json#/$defs/texts"
+    },
+    "resolution": {
+      "enum": [
+        "observed",
+        "ambiguous",
+        "unavailable"
+      ]
+    }
+  },
+  "required": [
+    "mission_ref",
+    "decision_refs",
+    "prediction_refs",
+    "observed_at",
+    "evidence_refs",
+    "metric_or_event",
+    "result",
+    "limitations",
+    "resolution"
+  ],
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/record"
+    },
+    {
+      "if": {
+        "properties": {
+          "resolution": {
+            "const": "observed"
+          }
+        },
+        "required": [
+          "resolution"
+        ]
+      },
+      "then": {
+        "properties": {
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/evidence_ref"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-room.example/schemas/1.0.0/challenge.schema.json",
+  "title": "Challenge",
+  "type": "object",
+  "properties": {
+    "id": {
+      "pattern": "^challenge-[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "mission_ref": {
+      "$ref": "common.schema.json#/$defs/mission_ref"
+    },
+    "claim_ref": {
+      "$ref": "common.schema.json#/$defs/claim_ref"
+    },
+    "severity": {
+      "enum": [
+        "fatal_flaw",
+        "material_uncertainty",
+        "minor_weakness",
+        "unsupported_objection"
+      ]
+    },
+    "rationale": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "material_consequence": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "proposed_resolution": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/evidence_ref"
+      },
+      "uniqueItems": true
+    },
+    "status": {
+      "enum": [
+        "open",
+        "resolved",
+        "dismissed",
+        "deferred"
+      ]
+    }
+  },
+  "required": [
+    "mission_ref",
+    "claim_ref",
+    "severity",
+    "rationale",
+    "material_consequence",
+    "proposed_resolution",
+    "evidence_refs",
+    "status"
+  ],
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/record"
+    }
+  ],
+  "unevaluatedProperties": false
+}

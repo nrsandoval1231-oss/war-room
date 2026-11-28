@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-room.example/schemas/1.0.0/contradiction.schema.json",
+  "title": "Contradiction",
+  "type": "object",
+  "properties": {
+    "id": {
+      "pattern": "^contradiction-[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "mission_ref": {
+      "$ref": "common.schema.json#/$defs/mission_ref"
+    },
+    "claim_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/claim_ref"
+      },
+      "minItems": 2,
+      "uniqueItems": true
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/evidence_ref"
+      },
+      "uniqueItems": true
+    },
+    "scope": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "classification_of_disagreement": {
+      "enum": [
+        "evidentiary",
+        "methodological",
+        "definitional",
+        "temporal",
+        "assumption",
+        "value",
+        "other"
+      ]
+    },
+    "materiality": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "status": {
+      "enum": [
+        "open",
+        "resolved",
+        "deferred"
+      ]
+    },
+    "rationale": {
+      "$ref": "common.schema.json#/$defs/text"
+    }
+  },
+  "required": [
+    "mission_ref",
+    "claim_refs",
+    "evidence_refs",
+    "scope",
+    "classification_of_disagreement",
+    "materiality",
+    "status",
+    "rationale"
+  ],
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/record"
+    }
+  ],
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,315 @@
+{
+  "starting_commit": "58a20ef1799ff035ac79d37bbacf553374e63080",
+  "requirements": [
+    {
+      "id": 1,
+      "title": "Initial audit",
+      "status": "completed",
+      "evidence": [
+        "docs/phase-0/audit.md"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Prior art",
+      "status": "completed",
+      "evidence": [
+        "docs/research/README.md"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Constitution",
+      "status": "completed",
+      "evidence": [
+        "CONSTITUTION.md",
+        "governance/README.md"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Blueprint",
+      "status": "completed",
+      "evidence": [
+        "BLUEPRINT.md",
+        "ROADMAP.md"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Governance",
+      "status": "completed",
+      "evidence": [
+        "governance/README.md",
+        "SECURITY.md"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Organization",
+      "status": "completed",
+      "evidence": [
+        "organization/README.md"
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Methodology",
+      "status": "completed",
+      "evidence": [
+        "methodology/README.md"
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Mission modes",
+      "status": "verified",
+      "evidence": [
+        "missions/README.md",
+        "missions/validate.py"
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Intelligence",
+      "status": "completed",
+      "evidence": [
+        "intelligence/README.md",
+        "contracts/README.md"
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Machine contracts",
+      "status": "verified",
+      "evidence": [
+        "contracts/README.md",
+        "contracts/validate.py"
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Lifecycle and recovery",
+      "status": "completed",
+      "evidence": [
+        "docs/architecture/mission-lifecycle.md",
+        "contracts/schemas/mission.schema.json"
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Memory and learning",
+      "status": "completed",
+      "evidence": [
+        "intelligence/README.md",
+        "intelligence/memory.md"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Adversarial reasoning",
+      "status": "completed",
+      "evidence": [
+        "methodology/adversarial-review.md"
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Experiments",
+      "status": "completed",
+      "evidence": [
+        "methodology/experiments.md",
+        "contracts/schemas/experiment.schema.json"
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Security",
+      "status": "completed",
+      "evidence": [
+        "SECURITY.md"
+      ]
+    },
+    {
+      "id": 16,
+      "title": "Evaluation",
+      "status": "completed",
+      "evidence": [
+        "evaluations/README.md",
+        "docs/specifications/phase-1.md"
+      ]
+    },
+    {
+      "id": 17,
+      "title": "Integration boundaries",
+      "status": "completed",
+      "evidence": [
+        "docs/architecture/integrations.md"
+      ]
+    },
+    {
+      "id": 18,
+      "title": "Repository architecture",
+      "status": "completed",
+      "evidence": [
+        "BLUEPRINT.md",
+        "docs/phase-0/audit.md"
+      ]
+    },
+    {
+      "id": 19,
+      "title": "Engineering standards",
+      "status": "completed",
+      "evidence": [
+        "docs/specifications/phase-1.md",
+        "scripts/verify_foundation.py"
+      ]
+    },
+    {
+      "id": 20,
+      "title": "Independent audit",
+      "status": "completed",
+      "evidence": [
+        "docs/phase-0/review.md"
+      ]
+    },
+    {
+      "id": 21,
+      "title": "Acceptance gates",
+      "status": "owner_approval_pending",
+      "evidence": [
+        "docs/phase-0/verification.md",
+        "FOUNDATION-STATUS.md"
+      ]
+    },
+    {
+      "id": 22,
+      "title": "Final deliverables",
+      "status": "completed",
+      "evidence": [
+        "FOUNDATION-STATUS.md",
+        "docs/decisions/0001-foundation-first.md",
+        "docs/decisions/0002-authority-and-provenance.md",
+        "docs/decisions/0003-selective-adversarial-research.md"
+      ]
+    },
+    {
+      "id": 23,
+      "title": "Execution and handoff",
+      "status": "owner_approval_pending",
+      "evidence": [
+        "FOUNDATION-STATUS.md",
+        "docs/phase-0/verification.md"
+      ]
+    },
+    {
+      "id": 24,
+      "title": "Hard constraints",
+      "status": "completed",
+      "evidence": [
+        "FOUNDATION-STATUS.md",
+        "ROADMAP.md"
+      ]
+    }
+  ],
+  "status_meaning": {
+    "completed": "Requested design artifact authored",
+    "verified": "Specified deterministic check run and recorded",
+    "proposed": "Forward-looking choice without ratification or empirical result",
+    "blocked": "Required work cannot proceed; see notes",
+    "owner_approval_pending": "Owner ratification, freeze or authority to start Phase 1 is outstanding"
+  },
+  "gates": [
+    {
+      "gate": "substantive_foundation",
+      "status": "completed",
+      "evidence": [
+        "BLUEPRINT.md",
+        "FOUNDATION-STATUS.md"
+      ]
+    },
+    {
+      "gate": "consistent_authority",
+      "status": "completed",
+      "evidence": [
+        "CONSTITUTION.md",
+        "governance/README.md",
+        "docs/phase-0/review.md"
+      ]
+    },
+    {
+      "gate": "staffing_and_research_protocols",
+      "status": "completed",
+      "evidence": [
+        "organization/README.md",
+        "methodology/README.md",
+        "missions/README.md"
+      ]
+    },
+    {
+      "gate": "bounded_recovery",
+      "status": "completed",
+      "evidence": [
+        "docs/architecture/mission-lifecycle.md"
+      ]
+    },
+    {
+      "gate": "contracts_and_fixtures",
+      "status": "verified",
+      "evidence": [
+        "contracts/validate.py",
+        "missions/validate.py",
+        "docs/phase-0/verification.md"
+      ]
+    },
+    {
+      "gate": "traceability_and_security",
+      "status": "completed",
+      "evidence": [
+        "intelligence/README.md",
+        "intelligence/memory.md",
+        "SECURITY.md"
+      ]
+    },
+    {
+      "gate": "baselines_and_phase_1_gates",
+      "status": "completed",
+      "evidence": [
+        "evaluations/README.md",
+        "docs/specifications/phase-1.md"
+      ]
+    },
+    {
+      "gate": "integration_and_decisions",
+      "status": "completed",
+      "evidence": [
+        "docs/architecture/integrations.md",
+        "docs/decisions/0001-foundation-first.md",
+        "docs/decisions/0002-authority-and-provenance.md",
+        "docs/decisions/0003-selective-adversarial-research.md"
+      ]
+    },
+    {
+      "gate": "local_references",
+      "status": "verified",
+      "evidence": [
+        "scripts/verify_foundation.py",
+        "docs/phase-0/verification.md"
+      ]
+    },
+    {
+      "gate": "independent_review_disposition",
+      "status": "completed",
+      "evidence": [
+        "docs/phase-0/review.md"
+      ]
+    },
+    {
+      "gate": "owner_ratification",
+      "status": "owner_approval_pending",
+      "evidence": [
+        "FOUNDATION-STATUS.md"
+      ]
+    }
+  ]
+}

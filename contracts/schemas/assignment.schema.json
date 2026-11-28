@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-room.example/schemas/1.0.0/assignment.schema.json",
+  "title": "Assignment",
+  "type": "object",
+  "properties": {
+    "id": {
+      "pattern": "^assignment-[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "mission_ref": {
+      "$ref": "common.schema.json#/$defs/mission_ref"
+    },
+    "assignee": {
+      "$ref": "common.schema.json#/$defs/principal"
+    },
+    "capability_ref": {
+      "$ref": "common.schema.json#/$defs/agent_capability_ref"
+    },
+    "objective_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/objective_ref"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "authorization_ref": {
+      "$ref": "common.schema.json#/$defs/authorization_ref"
+    },
+    "work_request": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "expected_artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/text"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "deadline": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "input_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/entity_ref"
+      },
+      "uniqueItems": true
+    },
+    "independence_group": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "conflicts": {
+      "$ref": "common.schema.json#/$defs/texts"
+    }
+  },
+  "required": [
+    "mission_ref",
+    "assignee",
+    "capability_ref",
+    "objective_refs",
+    "authorization_ref",
+    "work_request",
+    "expected_artifacts",
+    "deadline",
+    "input_refs",
+    "independence_group",
+    "conflicts"
+  ],
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/record"
+    }
+  ],
+  "unevaluatedProperties": false
+}

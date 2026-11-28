@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-room.example/schemas/1.0.0/recommendation.schema.json",
+  "title": "Recommendation",
+  "type": "object",
+  "properties": {
+    "id": {
+      "pattern": "^recommendation-[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "mission_ref": {
+      "$ref": "common.schema.json#/$defs/mission_ref"
+    },
+    "action_or_option": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "alternatives": {
+      "$ref": "common.schema.json#/$defs/texts"
+    },
+    "claim_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/claim_ref"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "finding_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/finding_ref"
+      },
+      "uniqueItems": true
+    },
+    "supporting_evidence_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/evidence_ref"
+      },
+      "uniqueItems": true
+    },
+    "opposing_evidence_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/evidence_ref"
+      },
+      "uniqueItems": true
+    },
+    "verification_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/verification_ref"
+      },
+      "uniqueItems": true
+    },
+    "deliberation_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/deliberation_ref"
+      },
+      "uniqueItems": true
+    },
+    "contradiction_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/contradiction_ref"
+      },
+      "uniqueItems": true
+    },
+    "assumptions": {
+      "$ref": "common.schema.json#/$defs/texts"
+    },
+    "unresolved_uncertainties": {
+      "$ref": "common.schema.json#/$defs/texts"
+    },
+    "validity": {
+      "$ref": "common.schema.json#/$defs/temporal_validity"
+    },
+    "confidence": {
+      "$ref": "common.schema.json#/$defs/confidence"
+    },
+    "limitations": {
+      "$ref": "common.schema.json#/$defs/texts"
+    },
+    "disposition": {
+      "enum": [
+        "recommend",
+        "conditional",
+        "insufficient_evidence"
+      ]
+    },
+    "next_review_trigger": {
+      "$ref": "common.schema.json#/$defs/text"
+    }
+  },
+  "required": [
+    "mission_ref",
+    "action_or_option",
+    "alternatives",
+    "claim_refs",
+    "finding_refs",
+    "supporting_evidence_refs",
+    "opposing_evidence_refs",
+    "verification_refs",
+    "deliberation_refs",
+    "contradiction_refs",
+    "assumptions",
+    "unresolved_uncertainties",
+    "validity",
+    "confidence",
+    "limitations",
+    "disposition",
+    "next_review_trigger"
+  ],
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/record"
+    },
+    {
+      "if": {
+        "properties": {
+          "disposition": {
+            "const": "recommend"
+          }
+        },
+        "required": [
+          "disposition"
+        ]
+      },
+      "then": {
+        "properties": {
+          "supporting_evidence_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/evidence_ref"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "verification_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/verification_ref"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-room.example/schemas/1.0.0/hypothesis.schema.json",
+  "title": "Hypothesis",
+  "type": "object",
+  "properties": {
+    "id": {
+      "pattern": "^hypothesis-[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "mission_ref": {
+      "$ref": "common.schema.json#/$defs/mission_ref"
+    },
+    "statement": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "scope": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "assumptions": {
+      "$ref": "common.schema.json#/$defs/texts"
+    },
+    "claim_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/claim_ref"
+      },
+      "uniqueItems": true
+    },
+    "alternatives": {
+      "$ref": "common.schema.json#/$defs/texts"
+    },
+    "falsifier": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "expected_observations": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/text"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "testing",
+        "supported",
+        "refuted",
+        "inconclusive"
+      ]
+    }
+  },
+  "required": [
+    "mission_ref",
+    "statement",
+    "scope",
+    "assumptions",
+    "claim_refs",
+    "alternatives",
+    "falsifier",
+    "expected_observations",
+    "status"
+  ],
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/record"
+    }
+  ],
+  "unevaluatedProperties": false
+}

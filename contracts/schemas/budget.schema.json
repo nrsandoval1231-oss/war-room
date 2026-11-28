@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-room.example/schemas/1.0.0/budget.schema.json",
+  "title": "Budget",
+  "type": "object",
+  "properties": {
+    "id": {
+      "pattern": "^budget-[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "mission_ref": {
+      "$ref": "common.schema.json#/$defs/mission_ref"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "cap": {
+      "$ref": "common.schema.json#/$defs/usage"
+    }
+  },
+  "required": [
+    "mission_ref",
+    "currency",
+    "cap"
+  ],
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/record"
+    }
+  ],
+  "unevaluatedProperties": false
+}

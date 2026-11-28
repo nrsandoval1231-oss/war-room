@@ -1,0 +1,291 @@
+{
+  "schema_version": "1.0.0",
+  "drafts": [
+    {
+      "synthetic": true,
+      "mission": {
+        "schema_version": "1.0.0",
+        "revision": 1,
+        "created_at": "2026-01-01T00:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:synthetic",
+        "id": "mission-synthetic-recon",
+        "title": "Library hours",
+        "mode": "recon",
+        "state": "draft",
+        "objective_refs": [
+          {
+            "id": "objective-synthetic-recon",
+            "revision": 1
+          }
+        ]
+      },
+      "objective": {
+        "schema_version": "1.0.0",
+        "revision": 1,
+        "created_at": "2026-01-01T00:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:synthetic",
+        "id": "objective-synthetic-recon",
+        "question": "Which of the synthetic branch libraries offer weekend hours this month?",
+        "scope": "Three branches and the current published timetable.",
+        "success_criteria": [
+          "Cover all three branches and identify corrected or contradictory opening notices."
+        ]
+      },
+      "planning_note": "Use only the frozen notices."
+    },
+    {
+      "synthetic": true,
+      "mission": {
+        "schema_version": "1.0.0",
+        "revision": 1,
+        "created_at": "2026-01-01T00:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:synthetic",
+        "id": "mission-synthetic-deep-research",
+        "title": "Food waste sorting",
+        "mode": "deep_research",
+        "state": "draft",
+        "objective_refs": [
+          {
+            "id": "objective-synthetic-deep-research",
+            "revision": 1
+          }
+        ]
+      },
+      "objective": {
+        "schema_version": "1.0.0",
+        "revision": 1,
+        "created_at": "2026-01-01T00:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:synthetic",
+        "id": "objective-synthetic-deep-research",
+        "question": "What evidence supports color-coded labels in cafeteria waste sorting?",
+        "scope": "Synthetic reports from comparable school cafeterias.",
+        "success_criteria": [
+          "Trace every claimed effect to the primary report and compare confounders."
+        ]
+      },
+      "planning_note": "Include null and negative results."
+    },
+    {
+      "synthetic": true,
+      "mission": {
+        "schema_version": "1.0.0",
+        "revision": 1,
+        "created_at": "2026-01-01T00:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:synthetic",
+        "id": "mission-synthetic-council",
+        "title": "Archive indexing",
+        "mode": "council",
+        "state": "draft",
+        "objective_refs": [
+          {
+            "id": "objective-synthetic-council",
+            "revision": 1
+          }
+        ]
+      },
+      "objective": {
+        "schema_version": "1.0.0",
+        "revision": 1,
+        "created_at": "2026-01-01T00:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:synthetic",
+        "id": "objective-synthetic-council",
+        "question": "Which indexing approach should a fictional museum pilot?",
+        "scope": "Only two reversible pilot options using synthetic records.",
+        "success_criteria": [
+          "Compare accessibility, costs and rollback, and preserve dissent."
+        ]
+      },
+      "planning_note": "Use independent operations and cataloging perspectives."
+    },
+    {
+      "synthetic": true,
+      "mission": {
+        "schema_version": "1.0.0",
+        "revision": 1,
+        "created_at": "2026-01-01T00:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:synthetic",
+        "id": "mission-synthetic-red-team",
+        "title": "Reading room sample",
+        "mode": "red_team",
+        "state": "draft",
+        "objective_refs": [
+          {
+            "id": "objective-synthetic-red-team",
+            "revision": 1
+          }
+        ]
+      },
+      "objective": {
+        "schema_version": "1.0.0",
+        "revision": 1,
+        "created_at": "2026-01-01T00:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:synthetic",
+        "id": "objective-synthetic-red-team",
+        "question": "Does the selected attendance claim hold outside one sampled week?",
+        "scope": "Versioned synthetic attendance datasets and the accompanying claim.",
+        "success_criteria": [
+          "Identify unsupported extrapolations and the data needed to verify them."
+        ]
+      },
+      "planning_note": "Keep the reviewed claim pinned to its original version."
+    },
+    {
+      "synthetic": true,
+      "mission": {
+        "schema_version": "1.0.0",
+        "revision": 1,
+        "created_at": "2026-01-01T00:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:synthetic",
+        "id": "mission-synthetic-discovery",
+        "title": "Digitization delays",
+        "mode": "discovery",
+        "state": "draft",
+        "objective_refs": [
+          {
+            "id": "objective-synthetic-discovery",
+            "revision": 1
+          }
+        ]
+      },
+      "objective": {
+        "schema_version": "1.0.0",
+        "revision": 1,
+        "created_at": "2026-01-01T00:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:synthetic",
+        "id": "objective-synthetic-discovery",
+        "question": "Which hypotheses explain recurring delays in a fictional archive?",
+        "scope": "Synthetic queue and workflow observations from one archive.",
+        "success_criteria": [
+          "Propose distinct falsifiable hypotheses grounded in observations."
+        ]
+      },
+      "planning_note": "Search the fictional process registry for duplicate ideas."
+    },
+    {
+      "synthetic": true,
+      "mission": {
+        "schema_version": "1.0.0",
+        "revision": 1,
+        "created_at": "2026-01-01T00:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:synthetic",
+        "id": "mission-synthetic-experiment",
+        "title": "Sorting benchmark",
+        "mode": "experiment",
+        "state": "draft",
+        "objective_refs": [
+          {
+            "id": "objective-synthetic-experiment",
+            "revision": 1
+          }
+        ]
+      },
+      "objective": {
+        "schema_version": "1.0.0",
+        "revision": 1,
+        "created_at": "2026-01-01T00:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:synthetic",
+        "id": "objective-synthetic-experiment",
+        "question": "Which of two sorting algorithms uses less memory on a synthetic workload?",
+        "scope": "Deterministic, generated inputs with fixed sizes and distribution.",
+        "success_criteria": [
+          "Specify controls, metrics and replay tolerance before execution."
+        ]
+      },
+      "planning_note": "Plan an isolated run after authorization. No execution is represented."
+    },
+    {
+      "synthetic": true,
+      "mission": {
+        "schema_version": "1.0.0",
+        "revision": 1,
+        "created_at": "2026-01-01T00:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:synthetic",
+        "id": "mission-synthetic-wargame",
+        "title": "Donated books",
+        "mode": "wargame",
+        "state": "draft",
+        "objective_refs": [
+          {
+            "id": "objective-synthetic-wargame",
+            "revision": 1
+          }
+        ]
+      },
+      "objective": {
+        "schema_version": "1.0.0",
+        "revision": 1,
+        "created_at": "2026-01-01T00:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:synthetic",
+        "id": "objective-synthetic-wargame",
+        "question": "How should a fictional library respond to variable donation volumes?",
+        "scope": "Peak, steady and low volumes over one fictional quarter.",
+        "success_criteria": [
+          "Expose assumptions and conditions that reverse the preferred inventory policy."
+        ]
+      },
+      "planning_note": "Compare redistribution, temporary storage and intake limits."
+    },
+    {
+      "synthetic": true,
+      "mission": {
+        "schema_version": "1.0.0",
+        "revision": 1,
+        "created_at": "2026-01-01T00:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:synthetic",
+        "id": "mission-synthetic-sentinel",
+        "title": "Museum exhibit hours",
+        "mode": "sentinel",
+        "state": "draft",
+        "objective_refs": [
+          {
+            "id": "objective-synthetic-sentinel",
+            "revision": 1
+          }
+        ]
+      },
+      "objective": {
+        "schema_version": "1.0.0",
+        "revision": 1,
+        "created_at": "2026-01-01T00:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:synthetic",
+        "id": "objective-synthetic-sentinel",
+        "question": "Has an approved exhibit schedule changed its weekend hours?",
+        "scope": "One synthetic schedule and its fixed baseline.",
+        "success_criteria": [
+          "Report verified changes once, or record covered no-change intervals."
+        ]
+      },
+      "planning_note": "Plan seven daily comparisons with expiry and an internal recipient.",
+      "schedule_draft": {
+        "source_allowlist": [
+          "fixture:exhibit-schedule"
+        ],
+        "baseline": "fixture:exhibit-hours-v1",
+        "threshold": "A published weekend opening or closing time changed.",
+        "deduplication_key": "source snapshot digest + normalized hours",
+        "internal_recipient": "fixture:curation",
+        "interval_minutes": 1440,
+        "max_invocations": 7,
+        "tool_calls_per_invocation": 2,
+        "aggregate_tool_calls": 14,
+        "duration_days": 7
+      }
+    }
+  ]
+}

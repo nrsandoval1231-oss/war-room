@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-room.example/schemas/1.0.0/deliberation.schema.json",
+  "title": "Deliberation",
+  "type": "object",
+  "properties": {
+    "id": {
+      "pattern": "^deliberation-[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "mission_ref": {
+      "$ref": "common.schema.json#/$defs/mission_ref"
+    },
+    "charter": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "independent_assignment_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/assignment_ref"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "claim_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/claim_ref"
+      },
+      "uniqueItems": true
+    },
+    "challenge_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/challenge_ref"
+      },
+      "uniqueItems": true
+    },
+    "contradiction_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/contradiction_ref"
+      },
+      "uniqueItems": true
+    },
+    "record": {
+      "$ref": "common.schema.json#/$defs/artifact"
+    },
+    "adjudicator": {
+      "$ref": "common.schema.json#/$defs/principal"
+    },
+    "minority_reports": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/artifact"
+      }
+    },
+    "termination_reason": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "disposition": {
+      "enum": [
+        "adjudicated",
+        "unresolved"
+      ]
+    },
+    "unresolved_rationale": {
+      "$ref": "common.schema.json#/$defs/text"
+    }
+  },
+  "required": [
+    "mission_ref",
+    "charter",
+    "independent_assignment_refs",
+    "claim_refs",
+    "challenge_refs",
+    "contradiction_refs",
+    "record",
+    "minority_reports",
+    "termination_reason",
+    "disposition"
+  ],
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/record"
+    },
+    {
+      "if": {
+        "properties": {
+          "disposition": {
+            "const": "adjudicated"
+          }
+        },
+        "required": [
+          "disposition"
+        ]
+      },
+      "then": {
+        "required": [
+          "adjudicator"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "disposition": {
+            "const": "unresolved"
+          }
+        },
+        "required": [
+          "disposition"
+        ]
+      },
+      "then": {
+        "required": [
+          "unresolved_rationale"
+        ]
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

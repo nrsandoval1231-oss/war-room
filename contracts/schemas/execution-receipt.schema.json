@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-room.example/schemas/1.0.0/execution-receipt.schema.json",
+  "title": "Execution Receipt",
+  "type": "object",
+  "properties": {
+    "id": {
+      "pattern": "^execution-receipt-[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "mission_ref": {
+      "$ref": "common.schema.json#/$defs/mission_ref"
+    },
+    "authorization_ref": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/authorization_ref"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "actor": {
+      "$ref": "common.schema.json#/$defs/principal"
+    },
+    "operation": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "idempotency_key": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "event_sequence": {
+      "$ref": "common.schema.json#/$defs/revision"
+    },
+    "started_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "ended_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "status": {
+      "enum": [
+        "succeeded",
+        "failed",
+        "denied",
+        "cancelled",
+        "uncertain"
+      ]
+    },
+    "usage": {
+      "$ref": "common.schema.json#/$defs/usage"
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/artifact"
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/artifact"
+      }
+    },
+    "detail": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "usage_status": {
+      "enum": [
+        "measured",
+        "conservative_estimate",
+        "unknown",
+        "no_debit"
+      ]
+    },
+    "additional_authorization_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/authorization_ref"
+      },
+      "uniqueItems": true
+    },
+    "transition": {
+      "type": "object",
+      "properties": {
+        "from_state": {
+          "$ref": "common.schema.json#/$defs/mission_state"
+        },
+        "to_state": {
+          "$ref": "common.schema.json#/$defs/mission_state"
+        },
+        "stage": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/mission_stage"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/mission_outcome"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "checkpoint": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/artifact"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "policy_revision": {
+          "$ref": "common.schema.json#/$defs/text"
+        }
+      },
+      "required": [
+        "from_state",
+        "to_state",
+        "stage",
+        "outcome",
+        "reason",
+        "checkpoint",
+        "policy_revision"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "to_state": {
+                "const": "active"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "stage": {
+                "$ref": "common.schema.json#/$defs/mission_stage"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "stage": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "to_state": {
+                "const": "terminal"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "outcome": {
+                "$ref": "common.schema.json#/$defs/mission_outcome"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "outcome": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "mission_ref",
+    "authorization_ref",
+    "actor",
+    "operation",
+    "idempotency_key",
+    "event_sequence",
+    "started_at",
+    "ended_at",
+    "status",
+    "usage",
+    "inputs",
+    "outputs",
+    "detail",
+    "usage_status"
+  ],
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/record"
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "transition"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "transition"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "transition"
+          ]
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

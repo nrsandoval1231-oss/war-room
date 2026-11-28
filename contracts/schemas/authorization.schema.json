@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-room.example/schemas/1.0.0/authorization.schema.json",
+  "title": "Authorization",
+  "type": "object",
+  "properties": {
+    "id": {
+      "pattern": "^authorization-[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "mission_ref": {
+      "$ref": "common.schema.json#/$defs/mission_ref"
+    },
+    "principal": {
+      "$ref": "common.schema.json#/$defs/principal"
+    },
+    "issuer": {
+      "$ref": "common.schema.json#/$defs/principal"
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/text"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "resource_scopes": {
+      "$ref": "common.schema.json#/$defs/texts"
+    },
+    "data_classes": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/classification"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "destination_scopes": {
+      "$ref": "common.schema.json#/$defs/texts"
+    },
+    "compartment_scopes": {
+      "$ref": "common.schema.json#/$defs/texts"
+    },
+    "valid_from": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "valid_until": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "policy_revision": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "budget_ref": {
+      "$ref": "common.schema.json#/$defs/budget_ref"
+    },
+    "integrity": {
+      "$ref": "common.schema.json#/$defs/artifact"
+    }
+  },
+  "required": [
+    "mission_ref",
+    "principal",
+    "issuer",
+    "actions",
+    "resource_scopes",
+    "data_classes",
+    "destination_scopes",
+    "compartment_scopes",
+    "valid_from",
+    "valid_until",
+    "policy_revision",
+    "budget_ref",
+    "integrity"
+  ],
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/record"
+    }
+  ],
+  "unevaluatedProperties": false
+}

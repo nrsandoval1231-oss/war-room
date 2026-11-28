@@ -1,0 +1,486 @@
+{
+  "schema_version": "1.0.0",
+  "profiles": [
+    {
+      "mode": "recon",
+      "purpose": "Rapidly characterize a scoped question and identify gaps.",
+      "entry_criteria": [
+        "One narrow time-sensitive question with a defined time window and use."
+      ],
+      "required_inputs": [
+        "Question",
+        "Time window",
+        "Allowed source scope",
+        "Decision consequence"
+      ],
+      "activities": [
+        "Read approved material",
+        "Capture evidence",
+        "Summarize coverage"
+      ],
+      "required_capabilities": [
+        "chief_of_staff",
+        "intelligence"
+      ],
+      "staffing_rule": "Combine planning and collection where the same worker is qualified. Add independent verification for consequential facts.",
+      "stages": [
+        "planning",
+        "investigating",
+        "verifying",
+        "synthesizing"
+      ],
+      "evidence_requirements": [
+        "Inspect original sources for material facts. Report dates and known coverage gaps. Qualify pending checks."
+      ],
+      "limits": {
+        "wall_minutes": 30,
+        "tool_calls": 20,
+        "follow_up_rounds": 1,
+        "default_spend_minor": 0,
+        "external_mutations": false
+      },
+      "termination_conditions": [
+        "Deliver the scoped picture or hit the source, time or call limit."
+      ],
+      "failure_conditions": [
+        "No usable evidence for the stated question",
+        "Required independent check unavailable"
+      ],
+      "required_artifacts": [
+        "Evidence ledger",
+        "Concise findings",
+        "Coverage and limitations note"
+      ],
+      "evaluation_criteria": [
+        "Fraction of material claims with inspectable citations",
+        "Time to usable first brief"
+      ]
+    },
+    {
+      "mode": "deep_research",
+      "purpose": "Develop a defensible answer through broad, scoped investigation.",
+      "entry_criteria": [
+        "Question can be operationalized and sources or evidence can plausibly discriminate."
+      ],
+      "required_inputs": [
+        "Scope and exclusions",
+        "Search scope",
+        "Decision criteria",
+        "Candidate evidence gate"
+      ],
+      "activities": [
+        "Search and retrieve",
+        "Compare competing sources",
+        "Verify claims",
+        "Request bounded follow-up"
+      ],
+      "required_capabilities": [
+        "chief_of_staff",
+        "intelligence",
+        "evidence_verification"
+      ],
+      "staffing_rule": "Separate evidence verification from claim authorship. Select subject specialist by topic and risk.",
+      "stages": [
+        "planning",
+        "investigating",
+        "verifying",
+        "deliberating",
+        "synthesizing"
+      ],
+      "evidence_requirements": [
+        "Record search protocol and source roots. Explicitly search for contrary evidence and compare methods."
+      ],
+      "limits": {
+        "wall_minutes": 180,
+        "tool_calls": 140,
+        "follow_up_rounds": 3,
+        "default_spend_minor": 0,
+        "external_mutations": false
+      },
+      "termination_conditions": [
+        "Achieve planned coverage or establish diminishing expected decision value."
+      ],
+      "failure_conditions": [
+        "Material provenance gap or inaccessible evidence defeats acceptance criteria"
+      ],
+      "required_artifacts": [
+        "Research dossier",
+        "Source and claim ledger",
+        "Verification and contradiction records",
+        "Scope and stopping report"
+      ],
+      "evaluation_criteria": [
+        "Coverage against planned searches",
+        "Independent audit of material claims",
+        "Material counterevidence recalled"
+      ]
+    },
+    {
+      "mode": "council",
+      "purpose": "Produce a decision brief across competing disciplines or criteria.",
+      "entry_criteria": [
+        "A decision with real tradeoffs needs at least two distinct expertise or method paths."
+      ],
+      "required_inputs": [
+        "Decision question and options",
+        "Decision owner and criteria",
+        "Evidence bundle",
+        "Materiality threshold"
+      ],
+      "activities": [
+        "Prepare sealed positions",
+        "Disclose eligible evidence",
+        "Challenge and adjudicate",
+        "Synthesize"
+      ],
+      "required_capabilities": [
+        "chief_of_staff",
+        "evidence_verification",
+        "red_team"
+      ],
+      "staffing_rule": "Assign at least two qualified independent position authors, a challenger and a qualified adjudicator independent of contested authors and challengers.",
+      "stages": [
+        "planning",
+        "investigating",
+        "verifying",
+        "deliberating",
+        "synthesizing"
+      ],
+      "evidence_requirements": [
+        "Pin initial positions and sources before disclosure. Compare material disagreements, methods and assumptions."
+      ],
+      "limits": {
+        "wall_minutes": 150,
+        "tool_calls": 100,
+        "follow_up_rounds": 2,
+        "default_spend_minor": 0,
+        "external_mutations": false
+      },
+      "termination_conditions": [
+        "Close when material challenges have dispositions and no admissible follow-up could plausibly affect the decision, or stop at the first time, resource or round cap and retain dissent."
+      ],
+      "failure_conditions": [
+        "Broken isolation invalidates independent briefs",
+        "A necessary option premise lacks verification"
+      ],
+      "required_artifacts": [
+        "Locked briefs",
+        "Deliberation and dissent records",
+        "Option brief",
+        "Recommendation or abstention"
+      ],
+      "evaluation_criteria": [
+        "Actionable distinction between options",
+        "Material dissent preserved",
+        "Decision utility under blinded review"
+      ]
+    },
+    {
+      "mode": "red_team",
+      "purpose": "Identify specific defects and testable objections in a claim or proposal.",
+      "entry_criteria": [
+        "An exact target version and practical consequence are available."
+      ],
+      "required_inputs": [
+        "Exact Claim revision or pinned proposal artifact and its decomposed material Claim revisions",
+        "Evidence bundle",
+        "Allowed tests",
+        "Materiality criteria"
+      ],
+      "activities": [
+        "Collect independent counterevidence",
+        "Assess assumptions",
+        "Propose bounded falsification",
+        "Record findings"
+      ],
+      "required_capabilities": [
+        "chief_of_staff",
+        "red_team"
+      ],
+      "staffing_rule": "Exclude original authors from challenge and adjudication roles. Escalate unresolved material objections to the mission sponsor and route suspected integrity failures to the incident lead.",
+      "stages": [
+        "planning",
+        "investigating",
+        "verifying",
+        "deliberating",
+        "synthesizing"
+      ],
+      "evidence_requirements": [
+        "Each challenge names the exact Claim revision, grounds, consequence and test. Link decomposed claims to the pinned parent proposal and independently check counterevidence."
+      ],
+      "limits": {
+        "wall_minutes": 120,
+        "tool_calls": 80,
+        "follow_up_rounds": 2,
+        "default_spend_minor": 0,
+        "external_mutations": false
+      },
+      "termination_conditions": [
+        "Disposition every material issue or hand over unresolved issues at the limit."
+      ],
+      "failure_conditions": [
+        "Target changed without version pin",
+        "Separation from originating author cannot be established"
+      ],
+      "required_artifacts": [
+        "Challenge register",
+        "Test proposals or results",
+        "Disposition and minority report"
+      ],
+      "evaluation_criteria": [
+        "Confirmed material defects detected",
+        "Unsupported objections distinguished from substantiated challenges"
+      ]
+    },
+    {
+      "mode": "discovery",
+      "purpose": "Generate testable hypotheses or opportunities from an evidence gap.",
+      "entry_criteria": [
+        "Gap is defined and candidate ideas could lead to differentiated tests."
+      ],
+      "required_inputs": [
+        "Domain boundary",
+        "Existing hypotheses",
+        "Evidence gap",
+        "Novelty and value criteria"
+      ],
+      "activities": [
+        "Search prior work",
+        "Generate alternatives",
+        "Develop falsifiers",
+        "Rank follow-up"
+      ],
+      "required_capabilities": [
+        "chief_of_staff",
+        "science"
+      ],
+      "staffing_rule": "Add the relevant domain specialist and require fresh verification of material support or novelty evidence.",
+      "stages": [
+        "planning",
+        "investigating",
+        "verifying",
+        "deliberating",
+        "synthesizing"
+      ],
+      "evidence_requirements": [
+        "Ground hypotheses in observations. Record novelty search, priors or assumptions, competing hypotheses and disconfirming tests."
+      ],
+      "limits": {
+        "wall_minutes": 120,
+        "tool_calls": 90,
+        "follow_up_rounds": 2,
+        "default_spend_minor": 0,
+        "external_mutations": false
+      },
+      "termination_conditions": [
+        "A bounded set of distinguishable candidates and tests exists, or candidate search is exhausted."
+      ],
+      "failure_conditions": [
+        "No falsifiable candidates for the scoped objective",
+        "Claimed novelty cannot be assessed"
+      ],
+      "required_artifacts": [
+        "Hypothesis register",
+        "Prior-work and novelty search",
+        "Ranked tests"
+      ],
+      "evaluation_criteria": [
+        "Novelty relative to the reference corpus",
+        "Falsifiability and feasibility of proposed tests"
+      ]
+    },
+    {
+      "mode": "experiment",
+      "purpose": "Test discriminating hypotheses with a controlled and reproducible design.",
+      "entry_criteria": [
+        "A preregistered test can distinguish alternatives. Execution has applicable authority and an isolated environment."
+      ],
+      "required_inputs": [
+        "Versioned manifest",
+        "Pinned dataset and environment",
+        "Hypotheses",
+        "Primary measures and tolerances",
+        "Execution authorization"
+      ],
+      "activities": [
+        "Review manifest",
+        "Run approved test in isolation",
+        "Assess deviations",
+        "Reproduce or cross-check"
+      ],
+      "required_capabilities": [
+        "chief_of_staff",
+        "science",
+        "evidence_verification"
+      ],
+      "staffing_rule": "Assign an independent verifier. Add Engineering if design or validation requires software expertise.",
+      "stages": [
+        "planning",
+        "investigating",
+        "experimenting",
+        "verifying",
+        "synthesizing"
+      ],
+      "evidence_requirements": [
+        "Require measured, simulated, theoretical and speculative labels as applicable, artifact hashes and actual run receipts."
+      ],
+      "limits": {
+        "wall_minutes": 180,
+        "tool_calls": 100,
+        "follow_up_rounds": 2,
+        "default_spend_minor": 0,
+        "external_mutations": false
+      },
+      "termination_conditions": [
+        "Reach preregistered stopping rule or enforce safety and resource stops."
+      ],
+      "failure_conditions": [
+        "Manifest violation",
+        "Invalid controls",
+        "Missing receipt for executed run",
+        "Reproducibility tolerance exceeded"
+      ],
+      "required_artifacts": [
+        "Manifest",
+        "Run receipts",
+        "Data and output references",
+        "Findings and independent validation"
+      ],
+      "evaluation_criteria": [
+        "Replay agreement within tolerance",
+        "Deviation and failed-run reporting",
+        "Conclusion matches estimand"
+      ]
+    },
+    {
+      "mode": "wargame",
+      "purpose": "Explore decision sensitivities through bounded scenario simulation.",
+      "entry_criteria": [
+        "A scoped decision depends on plausible actor responses or uncertain scenario conditions."
+      ],
+      "required_inputs": [
+        "Decision and alternatives",
+        "Scenario boundaries",
+        "Actor assumptions",
+        "Results criteria",
+        "Branch and turn cap"
+      ],
+      "activities": [
+        "Generate bounded scenario branches",
+        "Describe actor responses",
+        "Adjudicate consequences",
+        "Analyze sensitivity"
+      ],
+      "required_capabilities": [
+        "chief_of_staff",
+        "strategy",
+        "red_team"
+      ],
+      "staffing_rule": "Separate actor reasoning from adjudication on material scenarios. Add relevant domain or economic expertise only when needed.",
+      "stages": [
+        "planning",
+        "investigating",
+        "verifying",
+        "deliberating",
+        "synthesizing"
+      ],
+      "evidence_requirements": [
+        "Ground scenario inputs with verified facts where available. Mark all scenario moves, inferred preferences and outcomes by result type."
+      ],
+      "limits": {
+        "wall_minutes": 150,
+        "tool_calls": 90,
+        "follow_up_rounds": 2,
+        "default_spend_minor": 0,
+        "external_mutations": false
+      },
+      "termination_conditions": [
+        "Reach scenario, turn or divergence limit, or identify stable decision triggers."
+      ],
+      "failure_conditions": [
+        "Material scenarios rely on contradictory unrecorded assumptions",
+        "Scenario or adjudication rules cannot be reproduced"
+      ],
+      "required_artifacts": [
+        "Assumption registry",
+        "Scenario tree and adjudication log",
+        "Sensitivity and decision brief"
+      ],
+      "evaluation_criteria": [
+        "Decision sensitivity across plausible branches",
+        "Consistency of branch outcomes with rules and assumptions"
+      ],
+      "scenario_limits": {
+        "max_branches": 8,
+        "max_turns_per_branch": 5
+      }
+    },
+    {
+      "mode": "sentinel",
+      "purpose": "Track material changes in approved public or authorized sources on a bounded schedule.",
+      "entry_criteria": [
+        "Signals are observable and a sponsor has specified trigger, cadence and expiry."
+      ],
+      "required_inputs": [
+        "Source allowlist",
+        "Signal threshold",
+        "Schedule and expiry",
+        "Baseline and deduplication key",
+        "Authorized internal recipient"
+      ],
+      "activities": [
+        "Read and compare snapshots",
+        "Verify trigger",
+        "Emit internal observation",
+        "Draft a follow-up request"
+      ],
+      "required_capabilities": [
+        "chief_of_staff",
+        "intelligence"
+      ],
+      "staffing_rule": "Add independent verification when a trigger depends on a consequential claim. Route internal alerts only to authorized recipients.",
+      "stages": [
+        "planning",
+        "investigating",
+        "verifying",
+        "synthesizing"
+      ],
+      "evidence_requirements": [
+        "Label absent coverage separately from no observed change. Compare versioned artifacts and verify changes before escalation."
+      ],
+      "limits": {
+        "wall_minutes": 20,
+        "tool_calls": 12,
+        "follow_up_rounds": 1,
+        "default_spend_minor": 0,
+        "external_mutations": false
+      },
+      "termination_conditions": [
+        "End invocation after baseline comparison or its caps. Close schedule on expiry, revocation or aggregate exhaustion."
+      ],
+      "failure_conditions": [
+        "Source unavailable or stale",
+        "Baseline missing",
+        "Cadence missed",
+        "Trigger could not be verified"
+      ],
+      "required_artifacts": [
+        "Snapshot comparison",
+        "Run and health record",
+        "Trigger disposition and optional draft"
+      ],
+      "evaluation_criteria": [
+        "Trigger precision and recall against known changes",
+        "Time from observed change to internal note",
+        "Duplicate alert rate"
+      ],
+      "schedule_limits": {
+        "max_invocations": 12,
+        "max_schedule_days": 90,
+        "max_aggregate_calls": 96,
+        "min_interval_minutes": 60
+      }
+    }
+  ],
+  "catalog_revision": 1
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-room.example/schemas/1.0.0/observation.schema.json",
+  "title": "Observation",
+  "type": "object",
+  "properties": {
+    "id": {
+      "pattern": "^observation-[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "mission_ref": {
+      "$ref": "common.schema.json#/$defs/mission_ref"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/evidence_ref"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "description": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "observed_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "method": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "conditions": {
+      "$ref": "common.schema.json#/$defs/texts"
+    }
+  },
+  "required": [
+    "mission_ref",
+    "evidence_refs",
+    "description",
+    "observed_at",
+    "method",
+    "conditions"
+  ],
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/record"
+    }
+  ],
+  "unevaluatedProperties": false
+}

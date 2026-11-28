@@ -1,0 +1,281 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-room.example/schemas/1.0.0/mission.schema.json",
+  "title": "Mission",
+  "type": "object",
+  "properties": {
+    "id": {
+      "pattern": "^mission-[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "title": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "mode": {
+      "enum": [
+        "recon",
+        "deep_research",
+        "council",
+        "red_team",
+        "discovery",
+        "experiment",
+        "wargame",
+        "sentinel"
+      ]
+    },
+    "objective_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/objective_ref"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "state": {
+      "$ref": "common.schema.json#/$defs/mission_state"
+    },
+    "stage": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/mission_stage"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "outcome": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/mission_outcome"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "deadline": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "budget_ref": {
+      "$ref": "common.schema.json#/$defs/budget_ref"
+    },
+    "authorization_ref": {
+      "$ref": "common.schema.json#/$defs/authorization_ref"
+    },
+    "policy_revision": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "limitations": {
+      "$ref": "common.schema.json#/$defs/texts"
+    },
+    "approved_proposal_ref": {
+      "$ref": "common.schema.json#/$defs/mission_ref"
+    },
+    "predecessor_mission_ref": {
+      "$ref": "common.schema.json#/$defs/mission_ref"
+    },
+    "sponsor": {
+      "$ref": "common.schema.json#/$defs/principal"
+    },
+    "decision_required": {
+      "type": "boolean"
+    },
+    "decision_maker": {
+      "$ref": "common.schema.json#/$defs/principal"
+    },
+    "scope_manifest": {
+      "$ref": "common.schema.json#/$defs/artifact"
+    },
+    "mode_catalog_ref": {
+      "$ref": "common.schema.json#/$defs/artifact"
+    },
+    "sealed_dossier": {
+      "$ref": "common.schema.json#/$defs/artifact"
+    },
+    "authorization_response_due": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "decision_response_due": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    }
+  },
+  "required": [
+    "title",
+    "mode",
+    "objective_refs",
+    "state"
+  ],
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/record"
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "awaiting_authorization"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "required": [
+          "deadline",
+          "budget_ref",
+          "sponsor",
+          "decision_required",
+          "scope_manifest",
+          "mode_catalog_ref",
+          "authorization_response_due"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision_required": {
+            "const": true
+          }
+        },
+        "required": [
+          "decision_required"
+        ]
+      },
+      "then": {
+        "required": [
+          "decision_maker"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "awaiting_decision"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "decision_required": {
+            "const": true
+          }
+        },
+        "required": [
+          "decision_required",
+          "sealed_dossier",
+          "decision_response_due"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "enum": [
+              "authorized",
+              "queued",
+              "active",
+              "blocked",
+              "awaiting_decision"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "deadline",
+          "budget_ref",
+          "authorization_ref",
+          "policy_revision",
+          "approved_proposal_ref"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "active"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "stage": {
+            "$ref": "common.schema.json#/$defs/mission_stage"
+          }
+        },
+        "required": [
+          "stage"
+        ]
+      },
+      "else": {
+        "properties": {
+          "stage": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "terminal"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "outcome": {
+            "$ref": "common.schema.json#/$defs/mission_outcome"
+          }
+        },
+        "required": [
+          "outcome"
+        ]
+      },
+      "else": {
+        "properties": {
+          "outcome": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "completed_with_limitations"
+          }
+        },
+        "required": [
+          "outcome"
+        ]
+      },
+      "then": {
+        "properties": {
+          "limitations": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/text"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "limitations"
+        ]
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

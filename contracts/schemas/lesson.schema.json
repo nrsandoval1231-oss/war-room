@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-room.example/schemas/1.0.0/lesson.schema.json",
+  "title": "Lesson",
+  "type": "object",
+  "properties": {
+    "id": {
+      "pattern": "^lesson-[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "mission_ref": {
+      "$ref": "common.schema.json#/$defs/mission_ref"
+    },
+    "observation": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "change_proposal": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "outcome_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/outcome_ref"
+      },
+      "uniqueItems": true
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/evidence_ref"
+      },
+      "uniqueItems": true
+    },
+    "scope": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "owner": {
+      "$ref": "common.schema.json#/$defs/principal"
+    },
+    "follow_up_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "limitations": {
+      "$ref": "common.schema.json#/$defs/texts"
+    }
+  },
+  "required": [
+    "mission_ref",
+    "observation",
+    "change_proposal",
+    "outcome_refs",
+    "evidence_refs",
+    "scope",
+    "owner",
+    "follow_up_at",
+    "limitations"
+  ],
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/record"
+    }
+  ],
+  "unevaluatedProperties": false
+}
