@@ -31,7 +31,9 @@ transactional database with content-addressed local artifacts is a proposed
 default. Independent restart and backup tests must demonstrate consistency.
 Validate authorization, classification and limits at each action, including
 actions from follow-up assignments. A human decision is its own record.
-Expose dossier state, terminal outcome, budget and scope in status and export.
+Expose authorized dossier state, terminal outcome, budget and scope in status
+and export. Implement the separate post-close dossier access rule using the
+trusted local grant ledger, with audited read-only export and no research lease.
 
 ## Engineering standards
 
@@ -61,13 +63,18 @@ strings, and an empty array allows nothing.
 | Field | Type and meaning for the local kernel |
 | --- | --- |
 | `version` | Integer equal to 1 |
+| `allow_completed_with_limitations` | Boolean. True permits the limited outcome only when required gates still pass. Missing or false permission cannot produce that outcome. |
 | `actions`, `resources`, `destinations`, `compartments` | Arrays of exact registered opaque IDs. Wildcards and inferred permissions are disallowed. The local destination registry has no external destinations. |
 | `classifications` | Array drawn from public, internal, confidential, restricted. Apply mandatory steward gates independently. |
 | `queue_ms`, `stage_ms`, `decision_ms`, `block_ms`, `progress_ms`, `lease_ms`, `heartbeat_ms` | Positive integer duration ceilings in milliseconds. Heartbeat is shorter than the lease. Apply the earlier governing deadline in every combination. |
 | `attempt_limit`, `concurrent_lease_limit`, `max_stage_passes`, `retry_backoff_ms` | Positive integer operating caps. The first kernel limits concurrency to one worker lease. |
 
 The mission proposal directly pins the budget, catalog, scope manifest,
-objective revisions and decision authority. Accept grants through a local
+objective revisions and decision authority. Objectives carry intended use,
+acceptance criteria and evidence thresholds. The pinned policy supplies risk
+and approval gates. Plan inputs remain confined to the approved resources.
+The proposal deadline, mode wall limit, scope timing controls and dossier
+access policy govern closure and partial results. Accept grants through a local
 operator channel authenticated by the host account and trusted ledger.
 Restrict grant writes to that channel and verify trusted ledger origin.
 A fixture or imported JSON file has no such origin. Signed cross-process or

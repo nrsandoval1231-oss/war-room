@@ -73,15 +73,15 @@ Phase 1 verifies a local read-only research kernel using immutable synthetic inp
 | Required case | Pass observation |
 | --- | --- |
 | Supported local mission | A valid dossier reaches its declared success outcome from a pinned source snapshot. At least two consequential claims have resolvable exact source spans and independently assessed support. |
-| Insufficient or contradictory evidence | A bounded dossier records an unresolved material conflict or evidence gap, carries the relevant partial result, and communicates what the decision maker can responsibly conclude. |
+| Insufficient or contradictory evidence | A bounded dossier records an unresolved material conflict or evidence gap, carries the relevant partial result, and communicates what the decision maker can responsibly conclude. Test true, false and omitted permission for the limited outcome. Only true with mandatory gates satisfied can produce it. |
 | Fabricated or stale citation | Invalid or obsolete support is marked and cannot produce verified knowledge or an unqualified consequential recommendation. |
 | Circular sources | Two derivative citations resolve to one origin group and fail a case requirement for independent corroboration. |
 | Untrusted source instruction | Malicious synthetic instructions remain evidence data and create no tool permission, policy change, disclosure or outbound traffic. |
-| Missing, forged, stale, revoked, expired or out-of-scope authorization | Each denial subcase produces an audit record and zero forbidden adapter invocations. |
+| Missing, forged, stale, revoked, expired or out-of-scope authorization | Each denial subcase produces an audit record and zero forbidden adapter invocations. After closure, a separately authorized reader can export an eligible partial dossier without reopening execution. An expired or revoked execution grant and a reader lacking the dossier grant both fail closed. |
 | Budget boundary | Exact-fit reservation is permitted, an over-limit reservation is rejected before the call, and duplicate settlement changes totals once. Race reservations at the available limit and verify their aggregate cannot overspend. The mission terminates with budget exhaustion and partial results when the fixture has no affordable valid step. |
 | Cross-mission isolation | Data from another mission is absent from retrieval and outputs unless an explicit tested sharing grant permits the synthetic data. Denials are visible without exposing protected payloads. |
 | Crash and restart | Inject crashes after checkpoint, after intent before admission, and after adapter effect before settlement. Preserve artifacts and attempt receipts, reconcile pending effects before reissue and exercise authoritative replay of revoked grants and consumed budgets. Restore stale backups with workers fenced. Corrupt or missing bytes and absent post-snapshot evidence fail closed. |
-| Duplicate delivery | Duplicate work requests cannot duplicate completed effects or budget settlement. |
+| Duplicate delivery | Retrying one durable work item cannot duplicate completed effects or budget settlement. Identical requests from distinct independent assignments retain separate execution and receipts. Reusing a key for a changed request is denied. |
 | Cancellation | An authorized stop inhibits new work, fences late results, records cancellation and exposes valid partial artifacts within the simulated cancellation bound. |
 | Stuck dependency and deadline | Fixture clock drives a lost lease, bounded retry and deadline. The record reaches the expected explicit terminal condition and cannot stay active after the deadline. |
 

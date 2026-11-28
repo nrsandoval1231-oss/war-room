@@ -35,6 +35,17 @@ The action class follows effect, regardless of the method name. A read can spend
 4. The Chief of Staff maps the authorized purpose to assignments with narrower bounds and stops when no useful admissible action remains. A plan revision inside scope is recorded without new broad approval. Expanded scope requires a separately approved linked successor once a mission is authorized. Changes to objectives or required deliverables follow the same rule.
 5. For a recurring directive, recheck the approval and an aggregate budget for each occurrence, use one identity per directive and scheduled time, and prevent overlapping runs unless explicitly authorized. Missed windows expire by default. Reports remain in approved destinations. New leads generate proposals for new missions and confer no activation authority.
 
+## Post-close dossier access
+
+A sponsor may authorize read or export of an exact sealed dossier or partial
+manifest revision for an authenticated reader, purpose and permitted
+destination. Record an independent, time-bounded access grant. Apply current
+classification, steward, audience, retention and incident restrictions.
+Deny if no such grant is valid, even when the reader held the execution grant.
+The policy service audits this read-only control operation. It acquires no
+research lease and cannot change mission state, resume work or release data
+outside the approved destination.
+
 ## Allocation, metering and exhaustion
 
 The owner establishes portfolio caps and sponsor limits. Each mission revision carries finite ceilings for selected dimensions such as money by currency in minor units, model tokens, compute milliseconds, requests, attempts and concurrent leases. An omitted resource dimension has zero allowance. Adapters must declare all metered dimensions an operation can consume. The sponsor prioritizes by expected decision value, urgency, cost, and risk. Use the least expensive adequate mode, reserve capacity for verification when required, and checkpoint before expensive exploration. Wall-clock deadline and progress bounds apply independently of consumed units.

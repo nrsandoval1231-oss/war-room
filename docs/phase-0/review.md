@@ -19,3 +19,24 @@ evaluation and memory semantics. The architecture recheck led to explicit
 fencing on every exit from active and separate handling of supplementary
 grant expiry. The reviewed fixes and contract checks support handoff for
 owner review.
+
+## Final ratification audit
+
+A fresh independent auditor inspected the repository at
+`c789498302272ac8c01325a7a78bddec34fc78d0` and ran both offline validators.
+The audit covered constitutional and authority boundaries, research
+independence, evidence and contract integrity, lifecycle, memory,
+experiments, security, evaluation and Phase 1 implementation readiness.
+
+| Finding | Consequence | Disposition |
+| --- | --- | --- |
+| R1. Execution grants could lapse before a reader accessed a terminal dossier. | An implementation could deny all access to partial results or let export bypass expiry. | Require a separate, bounded grant for read-only access to a specific dossier revision. Test both denied and permitted access after closure without reactivating execution. |
+| R2. The idempotency key could conflate independent assignments given the same inputs. | Separate investigations could reuse execution, receipts or settlement and lose independence. | Key retries to a durable work-item occurrence within the pinned assignment. Test distinct assignments, exact retry and conflicting key reuse. |
+| R3. The Phase 1 scope manifest lacked explicit permission for limited completion. | Implementers would have to infer permission from prose or invent a field. | Require `allow_completed_with_limitations` in the pinned scope and preserve mandatory gates. Test true, false and omitted values. |
+
+The auditor identified no other material blocker in the inspected artifacts.
+These repairs specify Phase 1 behavior and tests. They do not execute them.
+
+The independent recheck confirmed all three fixes and their acceptance cases.
+The auditor found no remaining material architectural blocker to the scoped
+Phase 1 kernel after ratification.

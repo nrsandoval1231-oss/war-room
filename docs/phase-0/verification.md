@@ -22,7 +22,7 @@ fresh local virtual environment and `python -m pip check` passed.
 | --- | --- |
 | `python contracts/validate.py` | 26 schemas loaded and meta-validated. 30 positive records accepted, 43 invalid cases rejected and 25 pinned fixture links resolved. |
 | `python missions/validate.py` | 2 profile and draft schemas, 8 mode profiles and 8 synthetic drafts validated. |
-| `python scripts/verify_foundation.py` | 83 local links across 27 Markdown files, 24 requirements and 12 acceptance gates checked. |
+| `python scripts/verify_foundation.py` | 85 local links across 27 Markdown files, 24 requirements and 14 acceptance gates checked. |
 | `git diff --cached --check` | Passed on the staged Phase 0 change against the audited starting commit. |
 
 The validators use locally registered schemas and run without network access
@@ -33,8 +33,23 @@ authenticated execution, semantic policy enforcement or scientific efficacy.
 
 ## Hosted CI
 
-GitHub rejected the push and pull-request jobs before starting any steps.
-Its annotation reported failed recent payments or an account spending limit.
-The workflow remains available after the account condition is resolved.
-The hosted runs provide no test result. The local checks above executed
-the same validation scripts. [GitHub Actions run](https://github.com/nrsandoval1231-oss/war-room/actions/runs/46180534866)
+Initial hosted jobs were rejected at admission while the repository was private.
+After the visibility change, the rerun completed every workflow step on
+the synthetic merge revision for PR head
+`c789498302272ac8c01325a7a78bddec34fc78d0`.
+The ratification workflow now checks out the exact event head and asserts
+its SHA before executing the same validation suite. The PR checks retain
+the run and step receipts for the final head. [Successful rerun](https://github.com/nrsandoval1231-oss/war-room/actions/runs/46180582985/attempts/2) · [Current PR checks](https://github.com/nrsandoval1231-oss/war-room/pull/1/checks)
+
+## Public-history review
+
+A mirror of the public repository included all advertised branches and
+PR refs at scan time. Gitleaks 8.30.1, verified against its release checksum,
+reported zero secret matches in the advertised reachable commit patches.
+The tracked-path inventory and targeted content review found no credentials,
+private research artifacts, customer records, proprietary business data or
+internal infrastructure details. Commit-author and committer metadata
+contained names and three distinct email addresses outside the GitHub
+noreply domain. No addresses are reproduced here. The history was preserved.
+This review covers the repository and advertised refs, with no claim about
+unadvertised objects, forks or cached copies.

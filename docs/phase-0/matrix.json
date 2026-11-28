@@ -313,11 +313,27 @@
     },
     {
       "gate": "hosted_ci",
-      "status": "blocked",
+      "status": "verified",
       "evidence": [
         "docs/phase-0/verification.md"
       ],
-      "reason": "GitHub account billing or spending-limit condition rejected job admission. Local equivalent checks passed."
+      "receipt_source": "https://github.com/nrsandoval1231-oss/war-room/pull/1/checks"
+    },
+    {
+      "gate": "public_history_review",
+      "status": "verified",
+      "evidence": [
+        "docs/phase-0/verification.md"
+      ],
+      "limitation": "Commit identity metadata is public. History preserved."
+    },
+    {
+      "gate": "final_independent_audit",
+      "status": "completed",
+      "evidence": [
+        "docs/phase-0/review.md",
+        "docs/specifications/phase-1.md"
+      ]
     }
   ]
 }

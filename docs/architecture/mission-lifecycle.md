@@ -59,11 +59,13 @@ settle outstanding intents against the original mission.
 | blocked → queued, awaiting_decision | Orchestrator | Blocker resolved, approved scope rechecked, deadline and budget remaining. Recover through a fresh lease if queued. |
 | active → awaiting_decision | Orchestrator | Seal an immutable reviewed dossier revision, record authorized decision maker and response deadline, release execution lease. The human decision pins that exact seal. |
 | awaiting_decision → queued | Orchestrator | Record a request for bounded follow-up within approved scope. Recheck scope and budget. Withdraw the previous seal from current decision use while retaining it for audit. Seal a newly linked revision before requesting a decision again. |
-| active or awaiting_decision → terminal | Orchestrator | Complete after dossier seal and any required recorded human decision. If sufficiency falls short, seal internally with explicitly recorded limitations only when the objective allows it and all mandatory gates passed. |
+| active or awaiting_decision → terminal | Orchestrator | Complete after dossier seal and any required recorded human decision. If sufficiency falls short, seal internally with explicitly recorded limitations only when the approved scope explicitly allows it and all mandatory gates passed. Missing or false permission excludes this outcome. Preserve eligible partial artifacts under the applicable terminal outcome. |
 | any nonterminal → terminal | Policy service or orchestrator | Record mission approval denial, revocation or cancellation as cancelled, irrecoverable failure as failed, exhausted required resource as budget_exhausted, or expired deadline as timed_out. Include trigger and partial artifact manifest when available. |
 
 A dossier seal creates no release authority. Check the named audience, data
 policy and grant on every decision submission, export or disclosure.
+After termination, use the separate dossier access rule in
+[governance](../../governance/README.md#post-close-dossier-access).
 An individual action denial is receipted and dispositioned by materiality.
 Expiry or revocation of the mission grant stops dispatch immediately.
 Mission grant expiry terminates as timed_out and revocation as cancelled.
@@ -89,9 +91,14 @@ dispatch. Never overwrite a failure receipt with a success.
 A checkpoint records committed artifact references, work cursor, completed
 task keys, attempt counts, outstanding intents and next stage. Persist one
 at each stage boundary and before yielding or dispatching leased work.
-Identity of a logical action is the mission plus operation, normalized
-inputs and stage pass. Retries reuse its idempotency key and receive separate
-attempt receipts. Reserve worst-case usage and persist the action intent
+A logical action is identified by the mission, pinned assignment revision
+and durable work-item occurrence within the assignment. For orchestration
+work without an assignment, use the mission and a durable control work-item
+occurrence in a separate namespace. Pin the operation and normalized input
+fingerprint. Retries reuse the idempotency key and receive separate attempt
+receipts. Reject reuse of a key for a changed request. Distinct assignments
+with identical inputs retain separate execution and independence. Approved
+artifact reuse is a separate provenance decision. Reserve worst-case usage and persist the action intent
 before calling its adapter. An attempt progresses from reserved intent to pending effect before admission and ends with committed settlement or verified non-delivery. A crash before dispatch and a crash after effect can both leave a pending effect. Absence of a receipt proves neither case. Commit actual usage once on settlement. Keep
 reservations for uncertain dispatches until reconciled. A timeout is an
 unknown effect unless the adapter or durable receipt proves otherwise.
