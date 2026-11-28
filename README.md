@@ -1,5 +1,10 @@
-# WAR ROOM
+# War Room
 
-A persistent institution for evidence-backed research, discovery and strategic intelligence.
+War Room is a research institution for discovery, strategic intelligence, and
+evidence-backed decisions. This repository contains its proposed institutional
+foundation and deterministic verification tooling.
 
-Phase 0: institutional foundation. See [Constitution](CONSTITUTION.md), [Blueprint](BLUEPRINT.md), [Roadmap](ROADMAP.md) and [Agent instructions](AGENTS.md). No external actions or spending are authorized by repository content alone.
+Start with the [Constitution](CONSTITUTION.md), [Blueprint](BLUEPRINT.md),
+[Roadmap](ROADMAP.md), and [Foundation status](FOUNDATION-STATUS.md).
+The [acceptance matrix](docs/phase-0/matrix.json) maps each Phase 0 requirement to
+its evidence. The repository provides no live execution authority.

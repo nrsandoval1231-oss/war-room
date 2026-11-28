@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-room.example/schemas/1.0.0/finding.schema.json",
+  "title": "Finding",
+  "type": "object",
+  "properties": {
+    "id": {
+      "pattern": "^finding-[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "mission_ref": {
+      "$ref": "common.schema.json#/$defs/mission_ref"
+    },
+    "statement": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "result_kind": {
+      "$ref": "common.schema.json#/$defs/result_kind"
+    },
+    "claim_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/claim_ref"
+      },
+      "uniqueItems": true
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/evidence_ref"
+      },
+      "uniqueItems": true
+    },
+    "hypothesis_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/hypothesis_ref"
+      },
+      "uniqueItems": true
+    },
+    "experiment_ref": {
+      "$ref": "common.schema.json#/$defs/experiment_ref"
+    },
+    "receipt_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/execution_receipt_ref"
+      },
+      "uniqueItems": true
+    },
+    "verification_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/verification_ref"
+      },
+      "uniqueItems": true
+    },
+    "confidence": {
+      "$ref": "common.schema.json#/$defs/confidence"
+    },
+    "limitations": {
+      "$ref": "common.schema.json#/$defs/texts"
+    }
+  },
+  "required": [
+    "mission_ref",
+    "statement",
+    "result_kind",
+    "claim_refs",
+    "evidence_refs",
+    "hypothesis_refs",
+    "receipt_refs",
+    "verification_refs",
+    "confidence",
+    "limitations"
+  ],
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/record"
+    },
+    {
+      "if": {
+        "properties": {
+          "result_kind": {
+            "const": "measured"
+          }
+        },
+        "required": [
+          "result_kind"
+        ]
+      },
+      "then": {
+        "anyOf": [
+          {
+            "properties": {
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.schema.json#/$defs/evidence_ref"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            }
+          },
+          {
+            "properties": {
+              "receipt_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.schema.json#/$defs/execution_receipt_ref"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "experiment_ref"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

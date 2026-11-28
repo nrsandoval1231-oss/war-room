@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-room.example/schemas/1.0.0/decision.schema.json",
+  "title": "Decision",
+  "type": "object",
+  "properties": {
+    "id": {
+      "pattern": "^decision-[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "mission_ref": {
+      "$ref": "common.schema.json#/$defs/mission_ref"
+    },
+    "recommendation_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/recommendation_ref"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "decision_maker": {
+      "$ref": "common.schema.json#/$defs/principal"
+    },
+    "decided_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "sealed_dossier": {
+      "$ref": "common.schema.json#/$defs/artifact"
+    },
+    "disposition": {
+      "enum": [
+        "accept",
+        "reject",
+        "defer",
+        "request_revision"
+      ]
+    },
+    "rationale": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "conditions": {
+      "$ref": "common.schema.json#/$defs/texts"
+    },
+    "review_trigger": {
+      "$ref": "common.schema.json#/$defs/text"
+    }
+  },
+  "required": [
+    "mission_ref",
+    "recommendation_refs",
+    "decision_maker",
+    "decided_at",
+    "sealed_dossier",
+    "disposition",
+    "rationale",
+    "conditions",
+    "review_trigger"
+  ],
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/record"
+    }
+  ],
+  "unevaluatedProperties": false
+}

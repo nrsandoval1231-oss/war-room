@@ -1,13 +1,16 @@
 # Roadmap
 
-0. Institutional foundation: approve governance, contracts, methodology, security and evaluation.
-1. Research kernel: one reproducible mission.
-2. Evidence verification and provenance.
-3. Adversarial council: demonstrate measurable benefit.
-4. Correctable institutional memory.
-5. Reproducible experiments.
-6. Bounded autonomous discovery.
-7. Authorized ecosystem handoffs.
-8. Command center.
+| Phase | Scope | Gate before expansion |
+| --- | --- | --- |
+| 0 | Institutional foundation and executable contract checks | Owner approves the reviewed foundation |
+| 1 | Local read-only research kernel and reproducible synthetic mission | Pass the [Phase 1 specification](docs/specifications/phase-1.md) gates |
+| 2 | Broader evidence acquisition and verification | Demonstrate verification quality and handling of independent source families |
+| 3 | Structured adversarial council | Demonstrate measured gain against matched-resource baselines |
+| 4 | Correctable institutional memory | Demonstrate safe promotion, corrections, effective retrieval and access isolation |
+| 5 | Reproducible experiments | Approve isolation design and demonstrate replay and result validation |
+| 6 | Bounded recurring monitoring and discovery | Demonstrate bounded spend, deduplication and escalation |
+| 7 | Authorized ecosystem handoffs | Independently validate each adapter and downstream authority boundary |
+| 8 | Command interface | Demonstrate operational need and access controls |
 
-Only Phase 0 is in scope now.
+Only Phase 0 is in scope for this change. Advancement requires an owner decision
+supported by evaluation and security evidence.

@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-room.example/schemas/1.0.0/handoff.schema.json",
+  "title": "Handoff",
+  "type": "object",
+  "properties": {
+    "id": {
+      "pattern": "^handoff-[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "mission_ref": {
+      "$ref": "common.schema.json#/$defs/mission_ref"
+    },
+    "target_system": {
+      "enum": [
+        "orloom",
+        "foxglove",
+        "monolith",
+        "nick_os"
+      ]
+    },
+    "purpose": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "content": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/artifact"
+      },
+      "minItems": 1
+    },
+    "status": {
+      "enum": [
+        "prepared",
+        "dispatched",
+        "acknowledged",
+        "rejected",
+        "delivery_unknown"
+      ]
+    },
+    "idempotency_key": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "authorization_ref": {
+      "$ref": "common.schema.json#/$defs/authorization_ref"
+    },
+    "recommendation_ref": {
+      "$ref": "common.schema.json#/$defs/recommendation_ref"
+    },
+    "decision_ref": {
+      "$ref": "common.schema.json#/$defs/decision_ref"
+    },
+    "receipt_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/execution_receipt_ref"
+      },
+      "uniqueItems": true
+    },
+    "additional_authorization_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/authorization_ref"
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "mission_ref",
+    "target_system",
+    "purpose",
+    "content",
+    "status",
+    "idempotency_key"
+  ],
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/record"
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "dispatched",
+              "acknowledged",
+              "rejected",
+              "delivery_unknown"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "receipt_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/execution_receipt_ref"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "authorization_ref",
+          "receipt_refs"
+        ]
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

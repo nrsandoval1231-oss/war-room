@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-room.example/schemas/1.0.0/verification.schema.json",
+  "title": "Verification",
+  "type": "object",
+  "properties": {
+    "id": {
+      "pattern": "^verification-[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "mission_ref": {
+      "$ref": "common.schema.json#/$defs/mission_ref"
+    },
+    "subject_ref": {
+      "oneOf": [
+        {
+          "$ref": "common.schema.json#/$defs/source_ref"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/evidence_ref"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/claim_ref"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/finding_ref"
+        }
+      ]
+    },
+    "verifier": {
+      "$ref": "common.schema.json#/$defs/principal"
+    },
+    "method": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "independence_rationale": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/evidence_ref"
+      },
+      "uniqueItems": true
+    },
+    "verdict": {
+      "enum": [
+        "supported",
+        "refuted",
+        "inconclusive",
+        "integrity_failed"
+      ]
+    },
+    "rationale": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "verified_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    }
+  },
+  "required": [
+    "mission_ref",
+    "subject_ref",
+    "verifier",
+    "method",
+    "independence_rationale",
+    "evidence_refs",
+    "verdict",
+    "rationale",
+    "verified_at"
+  ],
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/record"
+    }
+  ],
+  "unevaluatedProperties": false
+}

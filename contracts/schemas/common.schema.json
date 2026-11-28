@@ -1,0 +1,723 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-room.example/schemas/1.0.0/common.schema.json",
+  "title": "War Room shared definitions",
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "texts": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/text"
+      },
+      "uniqueItems": true
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "principal": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*:[a-zA-Z0-9_.@-]+$",
+      "description": "Issuer-defined principal namespace and identifier. Identity is established outside the payload."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+    },
+    "classification": {
+      "enum": [
+        "public",
+        "internal",
+        "confidential",
+        "restricted"
+      ]
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "locator": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "digest": {
+          "$ref": "common.schema.json#/$defs/digest"
+        },
+        "media_type": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "bytes": {
+          "$ref": "common.schema.json#/$defs/count"
+        }
+      },
+      "required": [
+        "locator",
+        "digest",
+        "media_type",
+        "bytes"
+      ],
+      "additionalProperties": false
+    },
+    "temporal_validity": {
+      "type": "object",
+      "properties": {
+        "valid_from": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "valid_until": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "valid_from",
+        "valid_until"
+      ],
+      "additionalProperties": false
+    },
+    "confidence": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "enum": [
+            "undetermined",
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "rationale": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "uncertainties": {
+          "$ref": "common.schema.json#/$defs/texts"
+        }
+      },
+      "required": [
+        "level",
+        "rationale",
+        "uncertainties"
+      ],
+      "additionalProperties": false
+    },
+    "usage": {
+      "type": "object",
+      "properties": {
+        "money_minor": {
+          "$ref": "common.schema.json#/$defs/count"
+        },
+        "model_tokens": {
+          "$ref": "common.schema.json#/$defs/count"
+        },
+        "compute_ms": {
+          "$ref": "common.schema.json#/$defs/count"
+        },
+        "tool_calls": {
+          "$ref": "common.schema.json#/$defs/count"
+        }
+      },
+      "required": [
+        "money_minor",
+        "model_tokens",
+        "compute_ms",
+        "tool_calls"
+      ],
+      "additionalProperties": false
+    },
+    "mission_state": {
+      "enum": [
+        "draft",
+        "awaiting_authorization",
+        "authorized",
+        "queued",
+        "active",
+        "blocked",
+        "awaiting_decision",
+        "terminal"
+      ]
+    },
+    "mission_stage": {
+      "enum": [
+        "planning",
+        "investigating",
+        "verifying",
+        "deliberating",
+        "experimenting",
+        "synthesizing"
+      ]
+    },
+    "mission_outcome": {
+      "enum": [
+        "completed",
+        "completed_with_limitations",
+        "failed",
+        "cancelled",
+        "budget_exhausted",
+        "timed_out"
+      ]
+    },
+    "result_kind": {
+      "enum": [
+        "measured",
+        "simulated",
+        "theoretical",
+        "speculative"
+      ]
+    },
+    "record": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "created_at": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "classification": {
+          "$ref": "common.schema.json#/$defs/classification"
+        },
+        "recorded_by": {
+          "$ref": "common.schema.json#/$defs/principal"
+        },
+        "compartment": {
+          "$ref": "common.schema.json#/$defs/text"
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "schema_version",
+        "created_at",
+        "classification",
+        "recorded_by"
+      ]
+    },
+    "mission_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mission-[a-z0-9][a-z0-9-]{0,62}$"
+        },
+        "revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "objective_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^objective-[a-z0-9][a-z0-9-]{0,62}$"
+        },
+        "revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "assignment_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^assignment-[a-z0-9][a-z0-9-]{0,62}$"
+        },
+        "revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "agent_capability_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^agent-capability-[a-z0-9][a-z0-9-]{0,62}$"
+        },
+        "revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "source_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^source-[a-z0-9][a-z0-9-]{0,62}$"
+        },
+        "revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "evidence_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^evidence-[a-z0-9][a-z0-9-]{0,62}$"
+        },
+        "revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "observation_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^observation-[a-z0-9][a-z0-9-]{0,62}$"
+        },
+        "revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "claim_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^claim-[a-z0-9][a-z0-9-]{0,62}$"
+        },
+        "revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "verification_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^verification-[a-z0-9][a-z0-9-]{0,62}$"
+        },
+        "revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "hypothesis_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^hypothesis-[a-z0-9][a-z0-9-]{0,62}$"
+        },
+        "revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "experiment_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^experiment-[a-z0-9][a-z0-9-]{0,62}$"
+        },
+        "revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "finding_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^finding-[a-z0-9][a-z0-9-]{0,62}$"
+        },
+        "revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "challenge_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^challenge-[a-z0-9][a-z0-9-]{0,62}$"
+        },
+        "revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "contradiction_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^contradiction-[a-z0-9][a-z0-9-]{0,62}$"
+        },
+        "revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "deliberation_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^deliberation-[a-z0-9][a-z0-9-]{0,62}$"
+        },
+        "revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "recommendation_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^recommendation-[a-z0-9][a-z0-9-]{0,62}$"
+        },
+        "revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "decision_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^decision-[a-z0-9][a-z0-9-]{0,62}$"
+        },
+        "revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "prediction_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^prediction-[a-z0-9][a-z0-9-]{0,62}$"
+        },
+        "revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "outcome_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^outcome-[a-z0-9][a-z0-9-]{0,62}$"
+        },
+        "revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "knowledge_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^knowledge-[a-z0-9][a-z0-9-]{0,62}$"
+        },
+        "revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "lesson_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^lesson-[a-z0-9][a-z0-9-]{0,62}$"
+        },
+        "revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "budget_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^budget-[a-z0-9][a-z0-9-]{0,62}$"
+        },
+        "revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "authorization_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^authorization-[a-z0-9][a-z0-9-]{0,62}$"
+        },
+        "revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "handoff_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^handoff-[a-z0-9][a-z0-9-]{0,62}$"
+        },
+        "revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "execution_receipt_ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^execution-receipt-[a-z0-9][a-z0-9-]{0,62}$"
+        },
+        "revision": {
+          "$ref": "common.schema.json#/$defs/revision"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "entity_ref": {
+      "oneOf": [
+        {
+          "$ref": "common.schema.json#/$defs/mission_ref"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/objective_ref"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/assignment_ref"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/agent_capability_ref"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/source_ref"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/evidence_ref"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/observation_ref"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/claim_ref"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/verification_ref"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/hypothesis_ref"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/experiment_ref"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/finding_ref"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/challenge_ref"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/contradiction_ref"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/deliberation_ref"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/recommendation_ref"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/decision_ref"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/prediction_ref"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/outcome_ref"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/knowledge_ref"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/lesson_ref"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/budget_ref"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/authorization_ref"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/handoff_ref"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/execution_receipt_ref"
+        }
+      ]
+    }
+  }
+}

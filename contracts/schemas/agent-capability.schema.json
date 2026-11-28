@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-room.example/schemas/1.0.0/agent-capability.schema.json",
+  "title": "Agent Capability",
+  "type": "object",
+  "properties": {
+    "id": {
+      "pattern": "^agent-capability-[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "department": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/text"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "limitations": {
+      "$ref": "common.schema.json#/$defs/texts"
+    },
+    "action_classes": {
+      "$ref": "common.schema.json#/$defs/texts"
+    },
+    "qualification_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/artifact"
+      }
+    }
+  },
+  "required": [
+    "name",
+    "department",
+    "skills",
+    "limitations",
+    "action_classes",
+    "qualification_refs"
+  ],
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/record"
+    }
+  ],
+  "unevaluatedProperties": false
+}

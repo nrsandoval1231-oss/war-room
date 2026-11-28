@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-room.example/schemas/1.0.0/knowledge.schema.json",
+  "title": "Knowledge",
+  "type": "object",
+  "properties": {
+    "id": {
+      "pattern": "^knowledge-[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "statement": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "scope": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "status": {
+      "enum": [
+        "candidate",
+        "curated",
+        "disputed",
+        "superseded",
+        "retracted",
+        "stale"
+      ]
+    },
+    "claim_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/claim_ref"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/evidence_ref"
+      },
+      "uniqueItems": true
+    },
+    "verification_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/verification_ref"
+      },
+      "uniqueItems": true
+    },
+    "contradiction_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/contradiction_ref"
+      },
+      "uniqueItems": true
+    },
+    "validity": {
+      "$ref": "common.schema.json#/$defs/temporal_validity"
+    },
+    "review_due": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "steward": {
+      "$ref": "common.schema.json#/$defs/principal"
+    },
+    "rationale": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "previous_ref": {
+      "$ref": "common.schema.json#/$defs/knowledge_ref"
+    },
+    "replacement_ref": {
+      "$ref": "common.schema.json#/$defs/knowledge_ref"
+    },
+    "retention_policy": {
+      "$ref": "common.schema.json#/$defs/text"
+    }
+  },
+  "required": [
+    "statement",
+    "scope",
+    "status",
+    "claim_refs",
+    "evidence_refs",
+    "verification_refs",
+    "contradiction_refs",
+    "validity",
+    "review_due",
+    "steward",
+    "rationale",
+    "retention_policy"
+  ],
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/record"
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "curated"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/evidence_ref"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "verification_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/verification_ref"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "superseded"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "replacement_ref"
+        ]
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

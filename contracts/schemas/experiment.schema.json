@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-room.example/schemas/1.0.0/experiment.schema.json",
+  "title": "Experiment",
+  "type": "object",
+  "properties": {
+    "id": {
+      "pattern": "^experiment-[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "mission_ref": {
+      "$ref": "common.schema.json#/$defs/mission_ref"
+    },
+    "hypothesis_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/hypothesis_ref"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "design": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "protocol": {
+      "$ref": "common.schema.json#/$defs/artifact"
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/artifact"
+      }
+    },
+    "environment": {
+      "$ref": "common.schema.json#/$defs/artifact"
+    },
+    "entrypoint": {
+      "$ref": "common.schema.json#/$defs/artifact"
+    },
+    "assumptions": {
+      "$ref": "common.schema.json#/$defs/texts"
+    },
+    "controls": {
+      "$ref": "common.schema.json#/$defs/texts"
+    },
+    "seeds": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/count"
+      },
+      "uniqueItems": true
+    },
+    "randomness_basis": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "budget_ref": {
+      "$ref": "common.schema.json#/$defs/budget_ref"
+    },
+    "authorization_ref": {
+      "$ref": "common.schema.json#/$defs/authorization_ref"
+    },
+    "result_kind": {
+      "$ref": "common.schema.json#/$defs/result_kind"
+    },
+    "validation_plan": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "receipt_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/execution_receipt_ref"
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "mission_ref",
+    "hypothesis_refs",
+    "design",
+    "protocol",
+    "inputs",
+    "environment",
+    "entrypoint",
+    "assumptions",
+    "controls",
+    "seeds",
+    "randomness_basis",
+    "budget_ref",
+    "authorization_ref",
+    "result_kind",
+    "validation_plan"
+  ],
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/record"
+    }
+  ],
+  "unevaluatedProperties": false
+}

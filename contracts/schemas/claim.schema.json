@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-room.example/schemas/1.0.0/claim.schema.json",
+  "title": "Claim",
+  "type": "object",
+  "properties": {
+    "id": {
+      "pattern": "^claim-[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "mission_ref": {
+      "$ref": "common.schema.json#/$defs/mission_ref"
+    },
+    "statement": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "scope": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "validity": {
+      "$ref": "common.schema.json#/$defs/temporal_validity"
+    },
+    "claim_type": {
+      "enum": [
+        "empirical",
+        "inference",
+        "normative",
+        "assumption"
+      ]
+    },
+    "observation_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/observation_ref"
+      },
+      "uniqueItems": true
+    },
+    "support_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/evidence_ref"
+      },
+      "uniqueItems": true
+    },
+    "opposing_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/evidence_ref"
+      },
+      "uniqueItems": true
+    },
+    "verification_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/verification_ref"
+      },
+      "uniqueItems": true
+    },
+    "verification_status": {
+      "enum": [
+        "unverified",
+        "supported",
+        "contested",
+        "refuted",
+        "indeterminate"
+      ]
+    },
+    "confidence": {
+      "$ref": "common.schema.json#/$defs/confidence"
+    }
+  },
+  "required": [
+    "mission_ref",
+    "statement",
+    "scope",
+    "validity",
+    "claim_type",
+    "observation_refs",
+    "support_refs",
+    "opposing_refs",
+    "verification_refs",
+    "verification_status",
+    "confidence"
+  ],
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/record"
+    },
+    {
+      "if": {
+        "properties": {
+          "verification_status": {
+            "const": "supported"
+          }
+        },
+        "required": [
+          "verification_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "support_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/evidence_ref"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "verification_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/verification_ref"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "verification_status": {
+            "const": "refuted"
+          }
+        },
+        "required": [
+          "verification_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "opposing_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/evidence_ref"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "verification_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/verification_ref"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

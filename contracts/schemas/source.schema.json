@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-room.example/schemas/1.0.0/source.schema.json",
+  "title": "Source",
+  "type": "object",
+  "properties": {
+    "id": {
+      "pattern": "^source-[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "title": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "source_type": {
+      "enum": [
+        "publication",
+        "dataset",
+        "document",
+        "execution",
+        "interview",
+        "other"
+      ]
+    },
+    "publisher": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "retrieved_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "published_at": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "snapshot": {
+      "$ref": "common.schema.json#/$defs/artifact"
+    },
+    "origin_group": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "derived_from": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/source_ref"
+      },
+      "uniqueItems": true
+    },
+    "licence_or_basis": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "limitations": {
+      "$ref": "common.schema.json#/$defs/texts"
+    }
+  },
+  "required": [
+    "title",
+    "source_type",
+    "publisher",
+    "retrieved_at",
+    "published_at",
+    "snapshot",
+    "origin_group",
+    "derived_from",
+    "licence_or_basis",
+    "limitations"
+  ],
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/record"
+    }
+  ],
+  "unevaluatedProperties": false
+}

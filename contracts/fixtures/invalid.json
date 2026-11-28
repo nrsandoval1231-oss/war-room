@@ -1,0 +1,1567 @@
+{
+  "mission": [
+    {
+      "reason": "Entity ID must have the schema kind prefix.",
+      "instance": {
+        "id": "wrong-kind-invalid",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "title": "Synthetic stream sample review",
+        "mode": "recon",
+        "objective_refs": [
+          {
+            "id": "objective-stream",
+            "revision": 1
+          }
+        ],
+        "state": "draft"
+      }
+    },
+    {
+      "reason": "The proposal must pin its scope.",
+      "instance": {
+        "id": "mission-stream",
+        "revision": 2,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "title": "Synthetic stream sample review",
+        "mode": "recon",
+        "objective_refs": [
+          {
+            "id": "objective-stream",
+            "revision": 1
+          }
+        ],
+        "state": "awaiting_authorization",
+        "authorization_response_due": "2026-11-29T12:00:00Z",
+        "sponsor": "fixture:owner",
+        "decision_required": true,
+        "decision_maker": "fixture:owner",
+        "mode_catalog_ref": {
+          "locator": "fixture:stream-samples",
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "text/plain",
+          "bytes": 36
+        },
+        "deadline": "2026-11-29T12:00:00Z",
+        "budget_ref": {
+          "id": "budget-stream",
+          "revision": 1
+        }
+      }
+    },
+    {
+      "reason": "Awaiting a decision requires a sealed dossier.",
+      "instance": {
+        "id": "mission-stream",
+        "revision": 4,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "title": "Synthetic stream sample review",
+        "mode": "recon",
+        "objective_refs": [
+          {
+            "id": "objective-stream",
+            "revision": 1
+          }
+        ],
+        "state": "awaiting_decision",
+        "authorization_ref": {
+          "id": "authorization-stream",
+          "revision": 1
+        },
+        "policy_revision": "fixture-policy-1",
+        "approved_proposal_ref": {
+          "id": "mission-stream",
+          "revision": 2
+        },
+        "decision_response_due": "2026-11-29T12:00:00Z",
+        "sponsor": "fixture:owner",
+        "decision_required": true,
+        "decision_maker": "fixture:owner",
+        "scope_manifest": {
+          "locator": "fixture:stream-samples",
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "text/plain",
+          "bytes": 36
+        },
+        "mode_catalog_ref": {
+          "locator": "fixture:stream-samples",
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "text/plain",
+          "bytes": 36
+        },
+        "deadline": "2026-11-29T12:00:00Z",
+        "budget_ref": {
+          "id": "budget-stream",
+          "revision": 1
+        }
+      }
+    },
+    {
+      "reason": "An active mission needs an authorization, deadline, stage and budget.",
+      "instance": {
+        "id": "mission-stream",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "title": "Synthetic stream sample review",
+        "mode": "recon",
+        "objective_refs": [
+          {
+            "id": "objective-stream",
+            "revision": 1
+          }
+        ],
+        "state": "active"
+      }
+    },
+    {
+      "reason": "A draft cannot have an active stage.",
+      "instance": {
+        "id": "mission-stream",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "title": "Synthetic stream sample review",
+        "mode": "recon",
+        "objective_refs": [
+          {
+            "id": "objective-stream",
+            "revision": 1
+          }
+        ],
+        "state": "draft",
+        "stage": "planning"
+      }
+    },
+    {
+      "reason": "Only terminal records can have an outcome.",
+      "instance": {
+        "id": "mission-stream",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "title": "Synthetic stream sample review",
+        "mode": "recon",
+        "objective_refs": [
+          {
+            "id": "objective-stream",
+            "revision": 1
+          }
+        ],
+        "state": "draft",
+        "outcome": "completed"
+      }
+    },
+    {
+      "reason": "A limited completion must state limitations.",
+      "instance": {
+        "id": "mission-stream",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "title": "Synthetic stream sample review",
+        "mode": "recon",
+        "objective_refs": [
+          {
+            "id": "objective-stream",
+            "revision": 1
+          }
+        ],
+        "state": "terminal",
+        "outcome": "completed_with_limitations"
+      }
+    },
+    {
+      "reason": "A mission objective link must reference an objective kind.",
+      "instance": {
+        "id": "mission-stream",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "title": "Synthetic stream sample review",
+        "mode": "recon",
+        "objective_refs": [
+          {
+            "id": "claim-stream",
+            "revision": 1
+          }
+        ],
+        "state": "draft"
+      }
+    },
+    {
+      "reason": "UTC syntax cannot make an impossible calendar date valid.",
+      "instance": {
+        "id": "mission-stream",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-02-30T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "title": "Synthetic stream sample review",
+        "mode": "recon",
+        "objective_refs": [
+          {
+            "id": "objective-stream",
+            "revision": 1
+          }
+        ],
+        "state": "draft"
+      }
+    },
+    {
+      "reason": "Unknown properties are rejected.",
+      "instance": {
+        "id": "mission-stream",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "title": "Synthetic stream sample review",
+        "mode": "recon",
+        "objective_refs": [
+          {
+            "id": "objective-stream",
+            "revision": 1
+          }
+        ],
+        "state": "draft",
+        "untyped_field": 0
+      }
+    }
+  ],
+  "objective": [
+    {
+      "reason": "Entity ID must have the schema kind prefix.",
+      "instance": {
+        "id": "wrong-kind-invalid",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "question": "Do recorded readings exceed the study threshold?",
+        "scope": "The synthetic sample and study threshold only.",
+        "success_criteria": [
+          "Report the readings and an evidence limitation."
+        ]
+      }
+    }
+  ],
+  "assignment": [
+    {
+      "reason": "Entity ID must have the schema kind prefix.",
+      "instance": {
+        "id": "wrong-kind-invalid",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "mission_ref": {
+          "id": "mission-stream",
+          "revision": 3
+        },
+        "assignee": "fixture:researcher",
+        "capability_ref": {
+          "id": "agent-capability-stream",
+          "revision": 1
+        },
+        "objective_refs": [
+          {
+            "id": "objective-stream",
+            "revision": 1
+          }
+        ],
+        "authorization_ref": {
+          "id": "authorization-stream",
+          "revision": 1
+        },
+        "work_request": "Inspect the samples.",
+        "expected_artifacts": [
+          "Source extract"
+        ],
+        "deadline": "2026-11-29T12:00:00Z",
+        "input_refs": [
+          {
+            "id": "source-stream",
+            "revision": 1
+          }
+        ],
+        "independence_group": "fixture-authoring",
+        "conflicts": []
+      }
+    }
+  ],
+  "agent-capability": [
+    {
+      "reason": "Entity ID must have the schema kind prefix.",
+      "instance": {
+        "id": "wrong-kind-invalid",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "name": "Synthetic sampling analyst",
+        "department": "science",
+        "skills": [
+          "Summary statistics"
+        ],
+        "limitations": [
+          "No fieldwork"
+        ],
+        "action_classes": [
+          "read_fixture"
+        ],
+        "qualification_refs": []
+      }
+    }
+  ],
+  "source": [
+    {
+      "reason": "Entity ID must have the schema kind prefix.",
+      "instance": {
+        "id": "wrong-kind-invalid",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "title": "Synthetic sample table",
+        "source_type": "dataset",
+        "publisher": "Fixture laboratory",
+        "retrieved_at": "2026-11-28T12:00:00Z",
+        "published_at": null,
+        "snapshot": {
+          "locator": "fixture:stream-samples",
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "text/plain",
+          "bytes": 36
+        },
+        "origin_group": "fixture-lab",
+        "derived_from": [],
+        "licence_or_basis": "Synthetic fixture",
+        "limitations": [
+          "Imaginary readings"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "reason": "Entity ID must have the schema kind prefix.",
+      "instance": {
+        "id": "wrong-kind-invalid",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "mission_ref": {
+          "id": "mission-stream",
+          "revision": 3
+        },
+        "source_ref": {
+          "id": "source-stream",
+          "revision": 1
+        },
+        "locator": "row 2, value",
+        "acquired_at": "2026-11-28T12:00:00Z",
+        "extract": {
+          "locator": "fixture:stream-samples",
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "text/plain",
+          "bytes": 36
+        },
+        "acquisition_receipt_ref": {
+          "id": "execution-receipt-stream",
+          "revision": 1
+        },
+        "interpretation_limits": [
+          "Single station"
+        ]
+      }
+    }
+  ],
+  "observation": [
+    {
+      "reason": "Entity ID must have the schema kind prefix.",
+      "instance": {
+        "id": "wrong-kind-invalid",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "mission_ref": {
+          "id": "mission-stream",
+          "revision": 3
+        },
+        "evidence_refs": [
+          {
+            "id": "evidence-stream",
+            "revision": 1
+          }
+        ],
+        "description": "One recorded sample equals 3.2 arbitrary units.",
+        "observed_at": "2026-11-28T12:00:00Z",
+        "method": "Read row 2",
+        "conditions": [
+          "Imaginary day shift"
+        ]
+      }
+    }
+  ],
+  "claim": [
+    {
+      "reason": "Entity ID must have the schema kind prefix.",
+      "instance": {
+        "id": "wrong-kind-invalid",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "mission_ref": {
+          "id": "mission-stream",
+          "revision": 3
+        },
+        "statement": "Row 2 exceeds 3 units.",
+        "scope": "The synthetic dataset",
+        "validity": {
+          "valid_from": "2026-11-28T12:00:00Z",
+          "valid_until": "2026-11-29T12:00:00Z"
+        },
+        "claim_type": "empirical",
+        "observation_refs": [
+          {
+            "id": "observation-stream",
+            "revision": 1
+          }
+        ],
+        "support_refs": [
+          {
+            "id": "evidence-stream",
+            "revision": 1
+          }
+        ],
+        "opposing_refs": [],
+        "confidence": {
+          "level": "medium",
+          "rationale": "A single fixture sample offers limited coverage.",
+          "uncertainties": [
+            "No winter observations"
+          ]
+        },
+        "verification_refs": [],
+        "verification_status": "unverified"
+      }
+    },
+    {
+      "reason": "A supported claim needs a verification record.",
+      "instance": {
+        "id": "claim-stream",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "mission_ref": {
+          "id": "mission-stream",
+          "revision": 3
+        },
+        "statement": "Row 2 exceeds 3 units.",
+        "scope": "The synthetic dataset",
+        "validity": {
+          "valid_from": "2026-11-28T12:00:00Z",
+          "valid_until": "2026-11-29T12:00:00Z"
+        },
+        "claim_type": "empirical",
+        "observation_refs": [
+          {
+            "id": "observation-stream",
+            "revision": 1
+          }
+        ],
+        "support_refs": [
+          {
+            "id": "evidence-stream",
+            "revision": 1
+          }
+        ],
+        "opposing_refs": [],
+        "confidence": {
+          "level": "medium",
+          "rationale": "A single fixture sample offers limited coverage.",
+          "uncertainties": [
+            "No winter observations"
+          ]
+        },
+        "verification_refs": [],
+        "verification_status": "supported"
+      }
+    }
+  ],
+  "verification": [
+    {
+      "reason": "Entity ID must have the schema kind prefix.",
+      "instance": {
+        "id": "wrong-kind-invalid",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "mission_ref": {
+          "id": "mission-stream",
+          "revision": 3
+        },
+        "subject_ref": {
+          "id": "claim-stream",
+          "revision": 1
+        },
+        "verifier": "fixture:verifier",
+        "method": "Read fixture row and compare numerically.",
+        "independence_rationale": "Separate fixture role.",
+        "evidence_refs": [
+          {
+            "id": "evidence-stream",
+            "revision": 1
+          }
+        ],
+        "verdict": "supported",
+        "rationale": "3.2 > 3",
+        "verified_at": "2026-11-28T12:00:00Z"
+      }
+    }
+  ],
+  "hypothesis": [
+    {
+      "reason": "Entity ID must have the schema kind prefix.",
+      "instance": {
+        "id": "wrong-kind-invalid",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "mission_ref": {
+          "id": "mission-stream",
+          "revision": 3
+        },
+        "statement": "The second reading exceeds the threshold.",
+        "scope": "Row 2 of synthetic data",
+        "assumptions": [],
+        "claim_refs": [
+          {
+            "id": "claim-stream",
+            "revision": 2
+          }
+        ],
+        "alternatives": [],
+        "falsifier": "Row 2 value is at most 3.",
+        "expected_observations": [
+          "Row 2 value > 3"
+        ],
+        "status": "supported"
+      }
+    }
+  ],
+  "experiment": [
+    {
+      "reason": "Entity ID must have the schema kind prefix.",
+      "instance": {
+        "id": "wrong-kind-invalid",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "mission_ref": {
+          "id": "mission-stream",
+          "revision": 3
+        },
+        "hypothesis_refs": [
+          {
+            "id": "hypothesis-stream",
+            "revision": 1
+          }
+        ],
+        "design": "Synthetic comparison",
+        "protocol": {
+          "locator": "fixture:stream-samples",
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "text/plain",
+          "bytes": 36
+        },
+        "inputs": [
+          {
+            "locator": "fixture:stream-samples",
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "media_type": "text/plain",
+            "bytes": 36
+          }
+        ],
+        "environment": {
+          "locator": "fixture:stream-samples",
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "text/plain",
+          "bytes": 36
+        },
+        "entrypoint": {
+          "locator": "fixture:stream-samples",
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "text/plain",
+          "bytes": 36
+        },
+        "assumptions": [],
+        "controls": [
+          "Known low value"
+        ],
+        "seeds": [],
+        "randomness_basis": "Deterministic comparison",
+        "budget_ref": {
+          "id": "budget-stream",
+          "revision": 1
+        },
+        "authorization_ref": {
+          "id": "authorization-stream",
+          "revision": 1
+        },
+        "result_kind": "simulated",
+        "validation_plan": "Compare against hand calculation."
+      }
+    }
+  ],
+  "finding": [
+    {
+      "reason": "Entity ID must have the schema kind prefix.",
+      "instance": {
+        "id": "wrong-kind-invalid",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "mission_ref": {
+          "id": "mission-stream",
+          "revision": 3
+        },
+        "statement": "The fixture indicates one threshold exceedance.",
+        "result_kind": "measured",
+        "claim_refs": [
+          {
+            "id": "claim-stream",
+            "revision": 2
+          }
+        ],
+        "evidence_refs": [
+          {
+            "id": "evidence-stream",
+            "revision": 1
+          }
+        ],
+        "hypothesis_refs": [
+          {
+            "id": "hypothesis-stream",
+            "revision": 1
+          }
+        ],
+        "receipt_refs": [],
+        "verification_refs": [
+          {
+            "id": "verification-stream",
+            "revision": 1
+          }
+        ],
+        "confidence": {
+          "level": "medium",
+          "rationale": "A single fixture sample offers limited coverage.",
+          "uncertainties": [
+            "No winter observations"
+          ]
+        },
+        "limitations": [
+          "Measured designation is fictional."
+        ]
+      }
+    }
+  ],
+  "challenge": [
+    {
+      "reason": "Entity ID must have the schema kind prefix.",
+      "instance": {
+        "id": "wrong-kind-invalid",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "mission_ref": {
+          "id": "mission-stream",
+          "revision": 3
+        },
+        "claim_ref": {
+          "id": "claim-stream",
+          "revision": 2
+        },
+        "severity": "minor_weakness",
+        "rationale": "Sample calibration information is missing.",
+        "material_consequence": "Measurement error might narrow the margin.",
+        "proposed_resolution": "Locate the fixture calibration table.",
+        "evidence_refs": [],
+        "status": "open"
+      }
+    }
+  ],
+  "contradiction": [
+    {
+      "reason": "Entity ID must have the schema kind prefix.",
+      "instance": {
+        "id": "wrong-kind-invalid",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "mission_ref": {
+          "id": "mission-stream",
+          "revision": 3
+        },
+        "claim_refs": [
+          {
+            "id": "claim-stream",
+            "revision": 1
+          },
+          {
+            "id": "claim-stream",
+            "revision": 2
+          }
+        ],
+        "evidence_refs": [
+          {
+            "id": "evidence-stream",
+            "revision": 1
+          }
+        ],
+        "scope": "Synthetic shape illustration only",
+        "classification_of_disagreement": "methodological",
+        "materiality": "Shows how a contradiction is represented.",
+        "status": "open",
+        "rationale": "Fictional assertion made only to exercise this shape."
+      }
+    }
+  ],
+  "deliberation": [
+    {
+      "reason": "Entity ID must have the schema kind prefix.",
+      "instance": {
+        "id": "wrong-kind-invalid",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "mission_ref": {
+          "id": "mission-stream",
+          "revision": 3
+        },
+        "charter": "Debate implications for follow-up sampling.",
+        "independent_assignment_refs": [
+          {
+            "id": "assignment-stream",
+            "revision": 1
+          }
+        ],
+        "claim_refs": [
+          {
+            "id": "claim-stream",
+            "revision": 2
+          }
+        ],
+        "challenge_refs": [
+          {
+            "id": "challenge-stream",
+            "revision": 1
+          }
+        ],
+        "contradiction_refs": [
+          {
+            "id": "contradiction-stream",
+            "revision": 1
+          }
+        ],
+        "record": {
+          "locator": "fixture:stream-samples",
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "text/plain",
+          "bytes": 36
+        },
+        "adjudicator": "fixture:verifier",
+        "minority_reports": [],
+        "termination_reason": "Fixture budget ended.",
+        "disposition": "adjudicated"
+      }
+    }
+  ],
+  "recommendation": [
+    {
+      "reason": "Entity ID must have the schema kind prefix.",
+      "instance": {
+        "id": "wrong-kind-invalid",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "mission_ref": {
+          "id": "mission-stream",
+          "revision": 3
+        },
+        "action_or_option": "Collect a second synthetic sample.",
+        "alternatives": [
+          "Defer"
+        ],
+        "claim_refs": [
+          {
+            "id": "claim-stream",
+            "revision": 2
+          }
+        ],
+        "finding_refs": [
+          {
+            "id": "finding-stream",
+            "revision": 1
+          }
+        ],
+        "supporting_evidence_refs": [
+          {
+            "id": "evidence-stream",
+            "revision": 1
+          }
+        ],
+        "opposing_evidence_refs": [],
+        "verification_refs": [
+          {
+            "id": "verification-stream",
+            "revision": 1
+          }
+        ],
+        "deliberation_refs": [
+          {
+            "id": "deliberation-stream",
+            "revision": 1
+          }
+        ],
+        "contradiction_refs": [
+          {
+            "id": "contradiction-stream",
+            "revision": 1
+          }
+        ],
+        "assumptions": [
+          "Threshold is relevant to the study."
+        ],
+        "unresolved_uncertainties": [
+          "Sample error"
+        ],
+        "validity": {
+          "valid_from": "2026-11-28T12:00:00Z",
+          "valid_until": "2026-11-29T12:00:00Z"
+        },
+        "confidence": {
+          "level": "medium",
+          "rationale": "A single fixture sample offers limited coverage.",
+          "uncertainties": [
+            "No winter observations"
+          ]
+        },
+        "limitations": [
+          "Synthetic results"
+        ],
+        "disposition": "conditional",
+        "next_review_trigger": "A second reading is available."
+      }
+    }
+  ],
+  "decision": [
+    {
+      "reason": "Entity ID must have the schema kind prefix.",
+      "instance": {
+        "id": "wrong-kind-invalid",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "mission_ref": {
+          "id": "mission-stream",
+          "revision": 4
+        },
+        "sealed_dossier": {
+          "locator": "fixture:stream-samples",
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "text/plain",
+          "bytes": 36
+        },
+        "decision_maker": "fixture:owner",
+        "recommendation_refs": [
+          {
+            "id": "recommendation-stream",
+            "revision": 1
+          }
+        ],
+        "decided_at": "2026-11-28T12:00:00Z",
+        "disposition": "defer",
+        "rationale": "One sample has limited coverage.",
+        "conditions": [],
+        "review_trigger": "Next fixture iteration."
+      }
+    }
+  ],
+  "prediction": [
+    {
+      "reason": "Entity ID must have the schema kind prefix.",
+      "instance": {
+        "id": "wrong-kind-invalid",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "mission_ref": {
+          "id": "mission-stream",
+          "revision": 3
+        },
+        "event_definition": "A fictional reading exceeds 3 tomorrow.",
+        "resolution_criteria": "Compare tomorrow fixture row against 3.",
+        "resolve_by": "2026-11-29T12:00:00Z",
+        "resolution_source_refs": [
+          {
+            "id": "source-stream",
+            "revision": 1
+          }
+        ],
+        "assumptions": [
+          "Fixture station stable"
+        ],
+        "forecast_rationale": "Previous synthetic reading is near threshold.",
+        "probability": 0.6,
+        "probability_label": "subjective_uncalibrated"
+      }
+    },
+    {
+      "reason": "Calibration report is required.",
+      "instance": {
+        "id": "prediction-stream",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "mission_ref": {
+          "id": "mission-stream",
+          "revision": 3
+        },
+        "event_definition": "A fictional reading exceeds 3 tomorrow.",
+        "resolution_criteria": "Compare tomorrow fixture row against 3.",
+        "resolve_by": "2026-11-29T12:00:00Z",
+        "resolution_source_refs": [
+          {
+            "id": "source-stream",
+            "revision": 1
+          }
+        ],
+        "assumptions": [
+          "Fixture station stable"
+        ],
+        "forecast_rationale": "Previous synthetic reading is near threshold.",
+        "probability": 0.6,
+        "probability_label": "empirically_calibrated"
+      }
+    }
+  ],
+  "outcome": [
+    {
+      "reason": "Entity ID must have the schema kind prefix.",
+      "instance": {
+        "id": "wrong-kind-invalid",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "mission_ref": {
+          "id": "mission-stream",
+          "revision": 3
+        },
+        "decision_refs": [
+          {
+            "id": "decision-stream",
+            "revision": 1
+          }
+        ],
+        "prediction_refs": [
+          {
+            "id": "prediction-stream",
+            "revision": 1
+          }
+        ],
+        "observed_at": "2026-11-29T12:00:00Z",
+        "evidence_refs": [],
+        "metric_or_event": "Synthetic next-day reading",
+        "result": "No subsequent table supplied.",
+        "limitations": [
+          "Follow-up data absent"
+        ],
+        "resolution": "unavailable"
+      }
+    }
+  ],
+  "knowledge": [
+    {
+      "reason": "Entity ID must have the schema kind prefix.",
+      "instance": {
+        "id": "wrong-kind-invalid",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "statement": "The synthetic table contains a reading of 3.2.",
+        "scope": "Fixture only",
+        "status": "curated",
+        "claim_refs": [
+          {
+            "id": "claim-stream",
+            "revision": 2
+          }
+        ],
+        "evidence_refs": [
+          {
+            "id": "evidence-stream",
+            "revision": 1
+          }
+        ],
+        "verification_refs": [
+          {
+            "id": "verification-stream",
+            "revision": 1
+          }
+        ],
+        "contradiction_refs": [
+          {
+            "id": "contradiction-stream",
+            "revision": 1
+          }
+        ],
+        "validity": {
+          "valid_from": "2026-11-28T12:00:00Z",
+          "valid_until": "2026-11-29T12:00:00Z"
+        },
+        "review_due": "2026-11-29T12:00:00Z",
+        "steward": "fixture:verifier",
+        "rationale": "Fixture attestation only.",
+        "retention_policy": "fixture"
+      }
+    },
+    {
+      "reason": "Curated records need verification lineage.",
+      "instance": {
+        "id": "knowledge-stream",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "statement": "The synthetic table contains a reading of 3.2.",
+        "scope": "Fixture only",
+        "status": "curated",
+        "claim_refs": [
+          {
+            "id": "claim-stream",
+            "revision": 2
+          }
+        ],
+        "evidence_refs": [
+          {
+            "id": "evidence-stream",
+            "revision": 1
+          }
+        ],
+        "verification_refs": [],
+        "contradiction_refs": [
+          {
+            "id": "contradiction-stream",
+            "revision": 1
+          }
+        ],
+        "validity": {
+          "valid_from": "2026-11-28T12:00:00Z",
+          "valid_until": "2026-11-29T12:00:00Z"
+        },
+        "review_due": "2026-11-29T12:00:00Z",
+        "steward": "fixture:verifier",
+        "rationale": "Fixture attestation only.",
+        "retention_policy": "fixture"
+      }
+    }
+  ],
+  "lesson": [
+    {
+      "reason": "Entity ID must have the schema kind prefix.",
+      "instance": {
+        "id": "wrong-kind-invalid",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "mission_ref": {
+          "id": "mission-stream",
+          "revision": 3
+        },
+        "observation": "Outcome resolution data was missing.",
+        "change_proposal": "Record a resolution source at mission authorization.",
+        "outcome_refs": [
+          {
+            "id": "outcome-stream",
+            "revision": 1
+          }
+        ],
+        "evidence_refs": [],
+        "scope": "Synthetic missions",
+        "owner": "fixture:owner",
+        "follow_up_at": "2026-11-29T12:00:00Z",
+        "limitations": [
+          "Single fixture"
+        ]
+      }
+    }
+  ],
+  "budget": [
+    {
+      "reason": "Entity ID must have the schema kind prefix.",
+      "instance": {
+        "id": "wrong-kind-invalid",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "mission_ref": {
+          "id": "mission-stream",
+          "revision": 1
+        },
+        "currency": "USD",
+        "cap": {
+          "money_minor": 0,
+          "model_tokens": 1000,
+          "compute_ms": 100,
+          "tool_calls": 1
+        }
+      }
+    },
+    {
+      "reason": "A cap cannot be negative.",
+      "instance": {
+        "id": "budget-stream",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "mission_ref": {
+          "id": "mission-stream",
+          "revision": 1
+        },
+        "currency": "USD",
+        "cap": {
+          "money_minor": -1,
+          "model_tokens": 500,
+          "compute_ms": 100,
+          "tool_calls": 1
+        }
+      }
+    }
+  ],
+  "authorization": [
+    {
+      "reason": "Entity ID must have the schema kind prefix.",
+      "instance": {
+        "id": "wrong-kind-invalid",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "mission_ref": {
+          "id": "mission-stream",
+          "revision": 2
+        },
+        "principal": "fixture:researcher",
+        "issuer": "fixture:owner",
+        "actions": [
+          "read_fixture"
+        ],
+        "resource_scopes": [
+          "fixture:stream-samples"
+        ],
+        "data_classes": [
+          "public"
+        ],
+        "destination_scopes": [],
+        "compartment_scopes": [],
+        "valid_from": "2026-11-28T12:00:00Z",
+        "valid_until": "2026-11-29T12:00:00Z",
+        "policy_revision": "fixture-policy-1",
+        "budget_ref": {
+          "id": "budget-stream",
+          "revision": 1
+        },
+        "integrity": {
+          "locator": "fixture:stream-samples",
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "text/plain",
+          "bytes": 36
+        }
+      }
+    }
+  ],
+  "handoff": [
+    {
+      "reason": "Entity ID must have the schema kind prefix.",
+      "instance": {
+        "id": "wrong-kind-invalid",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "mission_ref": {
+          "id": "mission-stream",
+          "revision": 3
+        },
+        "target_system": "foxglove",
+        "purpose": "Example invitation, never dispatched.",
+        "content": [
+          {
+            "locator": "fixture:stream-samples",
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "media_type": "text/plain",
+            "bytes": 36
+          }
+        ],
+        "status": "prepared",
+        "idempotency_key": "fixture:handoff"
+      }
+    },
+    {
+      "reason": "Dispatched handoffs need authorization and receipts.",
+      "instance": {
+        "id": "handoff-stream",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "mission_ref": {
+          "id": "mission-stream",
+          "revision": 3
+        },
+        "target_system": "foxglove",
+        "purpose": "Example invitation, never dispatched.",
+        "content": [
+          {
+            "locator": "fixture:stream-samples",
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "media_type": "text/plain",
+            "bytes": 36
+          }
+        ],
+        "status": "dispatched",
+        "idempotency_key": "fixture:handoff"
+      }
+    }
+  ],
+  "execution-receipt": [
+    {
+      "reason": "Entity ID must have the schema kind prefix.",
+      "instance": {
+        "id": "wrong-kind-invalid",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "mission_ref": {
+          "id": "mission-stream",
+          "revision": 3
+        },
+        "authorization_ref": {
+          "id": "authorization-stream",
+          "revision": 1
+        },
+        "actor": "fixture:researcher",
+        "operation": "read_fixture",
+        "idempotency_key": "fixture:read",
+        "event_sequence": 1,
+        "started_at": "2026-11-28T12:00:00Z",
+        "ended_at": "2026-11-28T12:00:00Z",
+        "status": "succeeded",
+        "usage": {
+          "money_minor": 0,
+          "model_tokens": 500,
+          "compute_ms": 100,
+          "tool_calls": 1
+        },
+        "usage_status": "measured",
+        "inputs": [],
+        "outputs": [
+          {
+            "locator": "fixture:stream-samples",
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "media_type": "text/plain",
+            "bytes": 36
+          }
+        ],
+        "detail": "Synthetic receipt."
+      }
+    },
+    {
+      "reason": "Transition receipts need transition data.",
+      "instance": {
+        "id": "execution-receipt-stream",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "mission_ref": {
+          "id": "mission-stream",
+          "revision": 3
+        },
+        "authorization_ref": {
+          "id": "authorization-stream",
+          "revision": 1
+        },
+        "actor": "fixture:researcher",
+        "operation": "transition",
+        "idempotency_key": "fixture:read",
+        "event_sequence": 1,
+        "started_at": "2026-11-28T12:00:00Z",
+        "ended_at": "2026-11-28T12:00:00Z",
+        "status": "succeeded",
+        "usage": {
+          "money_minor": 0,
+          "model_tokens": 500,
+          "compute_ms": 100,
+          "tool_calls": 1
+        },
+        "usage_status": "measured",
+        "inputs": [],
+        "outputs": [
+          {
+            "locator": "fixture:stream-samples",
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "media_type": "text/plain",
+            "bytes": 36
+          }
+        ],
+        "detail": "Synthetic receipt."
+      }
+    },
+    {
+      "reason": "Transitions to active need a stage.",
+      "instance": {
+        "id": "execution-receipt-stream",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "mission_ref": {
+          "id": "mission-stream",
+          "revision": 3
+        },
+        "authorization_ref": {
+          "id": "authorization-stream",
+          "revision": 1
+        },
+        "actor": "fixture:researcher",
+        "operation": "transition",
+        "idempotency_key": "fixture:read",
+        "event_sequence": 1,
+        "started_at": "2026-11-28T12:00:00Z",
+        "ended_at": "2026-11-28T12:00:00Z",
+        "status": "succeeded",
+        "usage": {
+          "money_minor": 0,
+          "model_tokens": 500,
+          "compute_ms": 100,
+          "tool_calls": 1
+        },
+        "usage_status": "measured",
+        "inputs": [],
+        "outputs": [
+          {
+            "locator": "fixture:stream-samples",
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "media_type": "text/plain",
+            "bytes": 36
+          }
+        ],
+        "detail": "Synthetic receipt.",
+        "transition": {
+          "from_state": "active",
+          "to_state": "active",
+          "stage": null,
+          "outcome": null,
+          "reason": "Synthetic research phase ended.",
+          "checkpoint": {
+            "locator": "fixture:stream-samples",
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "media_type": "text/plain",
+            "bytes": 36
+          },
+          "policy_revision": "fixture-policy-1"
+        }
+      }
+    },
+    {
+      "reason": "Transitions to terminal need an outcome.",
+      "instance": {
+        "id": "execution-receipt-stream",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "mission_ref": {
+          "id": "mission-stream",
+          "revision": 3
+        },
+        "authorization_ref": {
+          "id": "authorization-stream",
+          "revision": 1
+        },
+        "actor": "fixture:researcher",
+        "operation": "transition",
+        "idempotency_key": "fixture:read",
+        "event_sequence": 1,
+        "started_at": "2026-11-28T12:00:00Z",
+        "ended_at": "2026-11-28T12:00:00Z",
+        "status": "succeeded",
+        "usage": {
+          "money_minor": 0,
+          "model_tokens": 500,
+          "compute_ms": 100,
+          "tool_calls": 1
+        },
+        "usage_status": "measured",
+        "inputs": [],
+        "outputs": [
+          {
+            "locator": "fixture:stream-samples",
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "media_type": "text/plain",
+            "bytes": 36
+          }
+        ],
+        "detail": "Synthetic receipt.",
+        "transition": {
+          "from_state": "active",
+          "to_state": "terminal",
+          "stage": null,
+          "outcome": null,
+          "reason": "Synthetic research phase ended.",
+          "checkpoint": {
+            "locator": "fixture:stream-samples",
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "media_type": "text/plain",
+            "bytes": 36
+          },
+          "policy_revision": "fixture-policy-1"
+        }
+      }
+    },
+    {
+      "reason": "Other receipt operations cannot carry transition data.",
+      "instance": {
+        "id": "execution-receipt-stream",
+        "revision": 1,
+        "schema_version": "1.0.0",
+        "created_at": "2026-11-28T12:00:00Z",
+        "classification": "public",
+        "recorded_by": "fixture:researcher",
+        "mission_ref": {
+          "id": "mission-stream",
+          "revision": 3
+        },
+        "authorization_ref": {
+          "id": "authorization-stream",
+          "revision": 1
+        },
+        "actor": "fixture:researcher",
+        "operation": "read_fixture",
+        "idempotency_key": "fixture:read",
+        "event_sequence": 1,
+        "started_at": "2026-11-28T12:00:00Z",
+        "ended_at": "2026-11-28T12:00:00Z",
+        "status": "succeeded",
+        "usage": {
+          "money_minor": 0,
+          "model_tokens": 500,
+          "compute_ms": 100,
+          "tool_calls": 1
+        },
+        "usage_status": "measured",
+        "inputs": [],
+        "outputs": [
+          {
+            "locator": "fixture:stream-samples",
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "media_type": "text/plain",
+            "bytes": 36
+          }
+        ],
+        "detail": "Synthetic receipt.",
+        "transition": {
+          "from_state": "active",
+          "to_state": "awaiting_decision",
+          "stage": null,
+          "outcome": null,
+          "reason": "Synthetic research phase ended.",
+          "checkpoint": {
+            "locator": "fixture:stream-samples",
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "media_type": "text/plain",
+            "bytes": 36
+          },
+          "policy_revision": "fixture-policy-1"
+        }
+      }
+    }
+  ]
+}

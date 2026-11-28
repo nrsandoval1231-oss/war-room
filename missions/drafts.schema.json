@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-room.example/mission-profiles/1.0.0/drafts.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "drafts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/draft"
+      },
+      "minItems": 8,
+      "uniqueItems": true,
+      "maxItems": 8
+    }
+  },
+  "required": [
+    "schema_version",
+    "drafts"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "draft": {
+      "type": "object",
+      "properties": {
+        "synthetic": {
+          "const": true
+        },
+        "mission": {
+          "$ref": "https://war-room.example/schemas/1.0.0/mission.schema.json"
+        },
+        "objective": {
+          "$ref": "https://war-room.example/schemas/1.0.0/objective.schema.json"
+        },
+        "planning_note": {
+          "$ref": "https://war-room.example/schemas/1.0.0/common.schema.json#/$defs/text"
+        },
+        "schedule_draft": {
+          "type": "object",
+          "properties": {
+            "source_allowlist": {
+              "type": "array",
+              "items": {
+                "$ref": "https://war-room.example/schemas/1.0.0/common.schema.json#/$defs/text"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "baseline": {
+              "$ref": "https://war-room.example/schemas/1.0.0/common.schema.json#/$defs/text"
+            },
+            "threshold": {
+              "$ref": "https://war-room.example/schemas/1.0.0/common.schema.json#/$defs/text"
+            },
+            "deduplication_key": {
+              "$ref": "https://war-room.example/schemas/1.0.0/common.schema.json#/$defs/text"
+            },
+            "internal_recipient": {
+              "$ref": "https://war-room.example/schemas/1.0.0/common.schema.json#/$defs/text"
+            },
+            "interval_minutes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_invocations": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "tool_calls_per_invocation": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "aggregate_tool_calls": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "duration_days": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "source_allowlist",
+            "baseline",
+            "threshold",
+            "deduplication_key",
+            "internal_recipient",
+            "interval_minutes",
+            "max_invocations",
+            "tool_calls_per_invocation",
+            "aggregate_tool_calls",
+            "duration_days"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "synthetic",
+        "mission",
+        "objective",
+        "planning_note"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "properties": {
+            "mission": {
+              "properties": {
+                "state": {
+                  "const": "draft"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "authorization_ref"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "budget_ref"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mission": {
+                "properties": {
+                  "mode": {
+                    "const": "sentinel"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "schedule_draft"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "schedule_draft"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

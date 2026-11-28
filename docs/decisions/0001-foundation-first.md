@@ -1,3 +1,11 @@
 # ADR 0001 — Foundation first
 
-Status: proposed. Establish institutional documents and contracts before runtime code. Use a provider-independent design and Git for approved specifications; keep private runtime artifacts outside Git. Defer database, UI and deployment until demonstrated need.
+Status is proposed for owner ratification.
+
+Define policy, lifecycle and verifiable contracts before introducing a runtime.
+Git holds institutional specifications and synthetic fixtures. Private dossiers
+belong in controlled runtime storage. Begin with a local transactional kernel.
+Service-first designs simplify future distribution at the cost of failure
+modes and operations before a working mission exists. Long-lived institutional
+capabilities can be assigned per mission. This preserves continuity without
+long-lived agent processes. See the [Phase 1 specification](../specifications/phase-1.md).

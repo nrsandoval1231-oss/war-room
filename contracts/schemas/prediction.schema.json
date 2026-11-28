@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-room.example/schemas/1.0.0/prediction.schema.json",
+  "title": "Prediction",
+  "type": "object",
+  "properties": {
+    "id": {
+      "pattern": "^prediction-[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "mission_ref": {
+      "$ref": "common.schema.json#/$defs/mission_ref"
+    },
+    "event_definition": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "resolution_criteria": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "resolve_by": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "resolution_source_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/source_ref"
+      },
+      "uniqueItems": true
+    },
+    "assumptions": {
+      "$ref": "common.schema.json#/$defs/texts"
+    },
+    "forecast_rationale": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "probability": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "probability_label": {
+      "enum": [
+        "subjective_uncalibrated",
+        "empirically_calibrated"
+      ]
+    },
+    "calibration_report": {
+      "$ref": "common.schema.json#/$defs/artifact"
+    }
+  },
+  "required": [
+    "mission_ref",
+    "event_definition",
+    "resolution_criteria",
+    "resolve_by",
+    "resolution_source_refs",
+    "assumptions",
+    "forecast_rationale"
+  ],
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/record"
+    },
+    {
+      "dependentRequired": {
+        "probability": [
+          "probability_label"
+        ],
+        "probability_label": [
+          "probability"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "probability_label": {
+            "const": "empirically_calibrated"
+          }
+        },
+        "required": [
+          "probability_label"
+        ]
+      },
+      "then": {
+        "required": [
+          "calibration_report"
+        ]
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}
