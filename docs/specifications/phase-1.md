@@ -1,6 +1,6 @@
-# Phase 1 implementation specification
+# Phase 1 implementation proposal
 
-Start after owner ratification. Deliver a provider-neutral, locally
+Start after recorded owner ratification and separate Phase 1 authorization. Deliver a provider-neutral, locally
 reproducible read-only research kernel. The first release runs synthetic
 missions over a bundled corpus through a deterministic research adapter.
 A local human operator approves the mission and optionally records the
@@ -12,8 +12,8 @@ decision. Offline evaluation must remain reproducible without credentials.
 | --- | --- | --- |
 | 1. Domain | Load versioned contracts, policy snapshot, mode profile, and local artifacts. Implement typed revision lookup and semantic validation. | Reject malformed, unresolved, misclassified, superseded-for-use and unauthorized inputs at their defined boundaries. |
 | 2. Ledger and policy | Implement transactional mission, grant, budget and append-only receipt storage. Implement trusted local identity, fail-closed authorization and atomic resource reservation. | Concurrent requests cannot overspend. Stale grants, forged principals and out-of-scope operations are denied before dispatch. |
-| 3. Worker | Implement a local single-worker loop with durable leases, fencing, deadline and recovery rules. Capture and read bundled artifacts through an allowlist. | A process crash at each persisted boundary recovers deterministically or reaches a bounded terminal result. Duplicate work is fenced or reconciled. |
-| 4. Research path | Execute a Recon profile with reproducible capture, claim extraction, verification, limited synthesis, decision recording and dossier export. | A complete dossier and a limited dossier replay without live dependencies. Every consequential recommendation can be walked back to captured evidence and any open challenge. |
+| 3. Worker | Implement a local single-worker loop with durable leases, fencing, deadline and recovery rules. Read approved bundled fixture artifacts through an allowlist. | A process crash at each persisted boundary recovers deterministically or reaches a bounded terminal result. Duplicate work is fenced or reconciled. |
+| 4. Research path | Execute a Recon profile through deterministic candidate import, institutional verification, limited synthesis, decision recording and dossier export. | A complete dossier and a limited dossier replay without live dependencies. Every consequential recommendation can be walked back to captured evidence and any open challenge. |
 | 5. Evaluation and operations | Run the [Phase 1 gates](../../evaluations/README.md), retain redacted receipts, and document startup, pause, cancel, resume, export and restore procedures. | Acceptance checks pass with evidence and no unresolved release-critical defect. Report unexercised behaviors and observed failures. |
 
 ## Interface commitments
@@ -23,8 +23,13 @@ decide and export operations. Input is a mission proposal or immutable record,
 as appropriate. Output is an accepted revision and receipt or a typed
 validation, policy, resource or operational failure. Exit success only
 after the relevant durable transaction. The internal ports are clock,
-identity, policy, artifact store, transactional ledger, discovery/read
-adapter and research adapter. Use deterministic test doubles at each port.
+identity, policy, artifact store, transactional ledger and research adapter. Use deterministic test doubles
+at each port. The [research adapter proposal](../research-institution/argus-adapter.md)
+defines operation mapping and conformance cases. Phase 1 implements a
+fixture-backed adapter with scripted results, metering and errors. Run
+the same import checks for full, limited, failed and invalid results.
+Record each durable intent and reconcile ambiguous results against the
+same work-item key. Keep remote transport and laboratory execution gated.
 
 Store records outside Git in a user-selected private directory. One local
 transactional database with content-addressed local artifacts is a proposed

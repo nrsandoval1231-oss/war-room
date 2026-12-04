@@ -1,0 +1,15 @@
+{
+  "hash_profile": "UTF-8 fixture JSON with sorted ASCII keys, compact separators, no floats, no normalization",
+  "offset_vector": {"text": "A£β.", "start": 1, "end": 3, "excerpt": "£β"},
+  "cases": [
+    {"name": "exact replay", "expected": "same job and receipt"},
+    {"name": "changed request digest with same work item", "expected": "conflict"},
+    {"name": "independent assignment with identical question", "expected": "distinct job"},
+    {"name": "wrong mission or assignment", "expected": "reject"},
+    {"name": "bad snapshot digest or offset", "expected": "reject"},
+    {"name": "budget excess", "expected": "reject"},
+    {"name": "partial coverage", "expected": "limited"},
+    {"name": "provider failure", "expected": "failed"},
+    {"name": "cancelled", "expected": "cancelled"}
+  ]
+}

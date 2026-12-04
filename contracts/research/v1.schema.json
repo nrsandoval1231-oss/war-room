@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "War Room research adapter v1 payloads",
+  "oneOf": [
+    {"$ref": "#/$defs/submit"},
+    {"$ref": "#/$defs/result"}
+  ],
+  "$defs": {
+    "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "id": {"type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$"},
+    "submit": {
+      "type": "object", "additionalProperties": false,
+      "required": ["version", "operation", "mission_id", "assignment_id", "work_item_id", "proposal_sha256", "objective_refs", "authorization_ref", "questions", "scope", "budget", "deadline"],
+      "properties": {
+        "version": {"const": 1}, "operation": {"const": "submit"},
+        "mission_id": {"$ref": "#/$defs/id"}, "assignment_id": {"$ref": "#/$defs/id"},
+        "work_item_id": {"$ref": "#/$defs/id"}, "proposal_sha256": {"$ref": "#/$defs/digest"},
+        "objective_refs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/digest"}},
+        "authorization_ref": {"$ref": "#/$defs/digest"},
+        "questions": {"type": "array", "minItems": 1, "maxItems": 8, "items": {"type": "string", "minLength": 8, "maxLength": 2000}},
+        "scope": {
+          "type": "object", "additionalProperties": false,
+          "required": ["actions", "providers", "resources", "classification", "compartment", "egress", "retention", "output_rights"],
+          "properties": {
+            "actions": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+            "providers": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+            "resources": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+            "classification": {"enum": ["public", "internal", "confidential", "restricted"]},
+            "compartment": {"$ref": "#/$defs/id"}, "egress": {"type": "array", "items": {"type": "string"}},
+            "retention": {"$ref": "#/$defs/id"}, "output_rights": {"$ref": "#/$defs/id"}
+          }
+        },
+        "budget": {
+          "type": "object", "additionalProperties": false,
+          "required": ["max_seconds", "max_search_calls", "max_fetches", "max_sources", "max_llm_tokens", "max_usd_micros"],
+          "properties": {
+            "max_seconds": {"type": "integer", "minimum": 1},
+            "max_search_calls": {"type": "integer", "minimum": 0},
+            "max_fetches": {"type": "integer", "minimum": 0},
+            "max_sources": {"type": "integer", "minimum": 0},
+            "max_llm_tokens": {"type": "integer", "minimum": 0},
+            "max_usd_micros": {"type": "integer", "minimum": 0}
+          }
+        },
+        "deadline": {"type": "string", "format": "date-time"}
+      }
+    },
+    "result": {
+      "type": "object", "additionalProperties": false,
+      "required": ["version", "operation", "mission_id", "assignment_id", "job_id", "request_sha256", "state", "reason", "manifest_sha256", "sources", "findings", "contradictions", "receipt"],
+      "properties": {
+        "version": {"const": 1}, "operation": {"const": "result"},
+        "mission_id": {"$ref": "#/$defs/id"}, "assignment_id": {"$ref": "#/$defs/id"},
+        "job_id": {"$ref": "#/$defs/id"}, "request_sha256": {"$ref": "#/$defs/digest"},
+        "state": {"enum": ["completed", "limited", "failed", "cancelled"]},
+        "reason": {"type": "string", "minLength": 1}, "manifest_sha256": {"$ref": "#/$defs/digest"},
+        "sources": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false,
+          "required": ["id", "text", "sha256", "origin", "rights"],
+          "properties": {
+            "id": {"$ref": "#/$defs/id"}, "text": {"type": "string"}, "sha256": {"$ref": "#/$defs/digest"},
+            "origin": {"$ref": "#/$defs/id"}, "rights": {"$ref": "#/$defs/id"}
+          }
+        }},
+        "findings": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false,
+          "required": ["id", "source_id", "start", "end", "excerpt", "hypothesis_id", "relation"],
+          "properties": {
+            "id": {"$ref": "#/$defs/id"}, "source_id": {"$ref": "#/$defs/id"},
+            "start": {"type": "integer", "minimum": 0}, "end": {"type": "integer", "minimum": 1},
+            "excerpt": {"type": "string", "minLength": 1}, "hypothesis_id": {"$ref": "#/$defs/id"},
+            "relation": {"enum": ["supports", "opposes", "context"]}
+          }
+        }},
+        "contradictions": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false,
+          "required": ["finding_ids", "detail"],
+          "properties": {
+            "finding_ids": {"type": "array", "minItems": 2, "maxItems": 2, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+            "detail": {"type": "string", "minLength": 1}
+          }
+        }},
+        "receipt": {
+          "type": "object", "additionalProperties": false,
+          "required": ["kind", "actor", "sequence", "sources_used", "usage_known", "started_at", "ended_at", "strategy_sha256"],
+          "properties": {
+            "kind": {"const": "offline_fixture"}, "actor": {"const": "fixture-adapter"},
+            "sequence": {"const": 1}, "sources_used": {"type": "integer", "minimum": 0}, "usage_known": {"const": true},
+            "started_at": {"type": "string", "format": "date-time"}, "ended_at": {"type": "string", "format": "date-time"},
+            "strategy_sha256": {"$ref": "#/$defs/digest"}
+          }
+        }
+      }
+    }
+  }
+}
