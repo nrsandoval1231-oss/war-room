@@ -2,13 +2,25 @@
 
 import hashlib
 import json
+from datetime import datetime
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = json.loads((ROOT / "contracts/research/v1.schema.json").read_text())
-VALIDATE = Draft202012Validator(SCHEMA, format_checker=FormatChecker())
+FORMAT = FormatChecker()
+
+
+@FORMAT.checks("date-time", raises=ValueError)
+def check_utc_timestamp(value):
+    if not isinstance(value, str):
+        return True
+    datetime.fromisoformat(value)
+    return value.endswith("Z")
+
+
+VALIDATE = Draft202012Validator(SCHEMA, format_checker=FORMAT)
 
 
 def encode(value):

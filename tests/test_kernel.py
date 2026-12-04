@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from warroom.kernel import Kernel, structural_review
-from warroom.research import digest, read_json
+from warroom.research import VALIDATE, digest, encode, read_json, verify_result
 
 
 class KernelTests(unittest.TestCase):
@@ -120,6 +120,21 @@ class KernelTests(unittest.TestCase):
         self.assertIn("ceiling", self.sealed_export()["dossier"]["runs"][0]["failure"])
         with self.assertRaises(PermissionError):
             structural_review({"investigator": "reviewer"}, {}, {"receipt": {"actor": "adapter"}}, set(), "reviewer")
+
+    def test_canonical_wire_vector_and_strict_fields(self):
+        vectors = read_json("contracts/research/v1.vectors.json")
+        example = vectors["wire_example"]
+        request, result = example["request"], example["result"]
+        self.assertEqual(digest(request), example["request_sha256"])
+        self.assertIn("£β", encode(vectors["offset_vector"]))
+        verify_result(request, result, {"intervention"})
+        for key, invalid in (
+            ("mission_id", request["mission_id"] + "\n"),
+            ("proposal_sha256", request["proposal_sha256"] + "\n"),
+            ("deadline", "2026-12-04T12:15:00.000000+01:00"),
+            ("deadline", "2026-02-30T12:15:00.000000Z"),
+        ):
+            self.assertFalse(VALIDATE.is_valid({**request, key: invalid}))
 
     def test_public_ledger_refused(self):
         with tempfile.TemporaryDirectory() as fresh:
