@@ -6,8 +6,9 @@
     {"$ref": "#/$defs/result"}
   ],
   "$defs": {
-    "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-    "id": {"type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$"},
+    "digest": {"type": "string", "pattern": "^[0-9a-f]{64}(?![\\s\\S])"},
+    "id": {"type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}(?![\\s\\S])"},
+    "utc": {"type": "string", "format": "date-time", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}Z(?![\\s\\S])"},
     "submit": {
       "type": "object", "additionalProperties": false,
       "required": ["version", "operation", "mission_id", "assignment_id", "work_item_id", "proposal_sha256", "objective_refs", "authorization_ref", "questions", "scope", "budget", "deadline"],
@@ -42,7 +43,7 @@
             "max_usd_micros": {"type": "integer", "minimum": 0}
           }
         },
-        "deadline": {"type": "string", "format": "date-time"}
+        "deadline": {"$ref": "#/$defs/utc"}
       }
     },
     "result": {
@@ -86,7 +87,7 @@
           "properties": {
             "kind": {"const": "offline_fixture"}, "actor": {"const": "fixture-adapter"},
             "sequence": {"const": 1}, "sources_used": {"type": "integer", "minimum": 0}, "usage_known": {"const": true},
-            "started_at": {"type": "string", "format": "date-time"}, "ended_at": {"type": "string", "format": "date-time"},
+            "started_at": {"$ref": "#/$defs/utc"}, "ended_at": {"$ref": "#/$defs/utc"},
             "strategy_sha256": {"$ref": "#/$defs/digest"}
           }
         }

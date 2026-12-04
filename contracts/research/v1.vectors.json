@@ -1,5 +1,5 @@
 {
-  "hash_profile": "UTF-8 fixture JSON with sorted ASCII keys, compact separators, no floats, no normalization",
+  "hash_profile": "UTF-8 fixture JSON with sorted ASCII keys, compact separators, literal non-ASCII characters, no floats, no normalization",
   "offset_vector": {"text": "A£β.", "start": 1, "end": 3, "excerpt": "£β"},
   "cases": [
     {"name": "exact replay", "expected": "same job and receipt"},
