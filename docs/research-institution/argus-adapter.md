@@ -6,7 +6,7 @@ typed failure responses. It uses the same validation path as a future
 transport implementation. It performs no provider calls, extraction,
 generalized search, credential lookup or remote I/O.
 
-## Operations and message format
+## Target live operations and message format
 
 | Operation | Request | Success or explicit outcome |
 | --- | --- | --- |
@@ -111,7 +111,14 @@ implemented offline submit and terminal import profile. Live status, cancel,
 transport envelope, authoritative metering and authenticated receipts are
 extensions to this same interface. Agree shared vectors for those extensions
 with the ARGUS maintainer before any live implementation. The fixture receipt
-type carries no remote attestation. Character offsets in fixture sources are
+type carries no remote attestation. This profile uses `mission_id`,
+`assignment_id`, `proposal_sha256` and `work_item_id` to correlate a locally
+pinned assignment. It uses synthetic sources with a content digest, fixture
+origin and rights. The live profile adds explicit revision refs, acquisition
+time, source derivation and live receipt attestation. Implementations must
+use format validation in addition to the schema's UTC lexical pattern.
+Fixture timestamps use six fractional digits and a literal Z.
+Character offsets in fixture sources are
 zero-based Unicode code-point offsets with exclusive ends.
 
 For financial acquisition the ARGUS maintainer should evaluate OpenBB as a
