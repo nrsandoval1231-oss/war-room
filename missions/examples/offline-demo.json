@@ -1,0 +1,78 @@
+{
+  "id": "offline-demo",
+  "question": "Did the scheduled intervention lower peak demand?",
+  "hypotheses": [
+    {
+      "id": "intervention",
+      "statement": "The intervention lowered demand.",
+      "falsifier": "Comparable unattended sites show the same change."
+    },
+    {
+      "id": "confound",
+      "statement": "A concurrent interruption explains the change.",
+      "falsifier": "Verified unaffected subregions show the same change."
+    }
+  ],
+  "protocol": {
+    "method": "Compare intervention and unaffected sites",
+    "controls": "Use the same interval and exclude outage windows",
+    "criterion": "An attributable change survives the outage exclusion"
+  },
+  "scope": {
+    "max_sources_per_assignment": 1,
+    "grant_seconds": 900,
+    "allow_limited": true
+  },
+  "fixture": [
+    {
+      "state": "completed",
+      "reason": "fixture read completed",
+      "sources": [
+        {
+          "id": "source-1",
+          "text": "The trial observed lower peak demand during the intervention.",
+          "sha256": "a5d0b8000627d9d8a179bc16027458dd24e750f4a978ade60c0a5911d41aeb78",
+          "origin": "origin-1",
+          "rights": "fixture"
+        }
+      ],
+      "findings": [
+        {
+          "id": "finding-1",
+          "source_id": "source-1",
+          "start": 0,
+          "end": 61,
+          "excerpt": "The trial observed lower peak demand during the intervention.",
+          "hypothesis_id": "intervention",
+          "relation": "supports"
+        }
+      ],
+      "contradictions": []
+    },
+    {
+      "state": "completed",
+      "reason": "fixture read completed",
+      "sources": [
+        {
+          "id": "source-2",
+          "text": "A concurrent outage also reduced demand during the intervention.",
+          "sha256": "e33bbfc997a7fd3e8fa8d7cbcf81d7bdb246f269c89270bf0cf63ffe6a43cbb5",
+          "origin": "origin-2",
+          "rights": "fixture"
+        }
+      ],
+      "findings": [
+        {
+          "id": "finding-2",
+          "source_id": "source-2",
+          "start": 0,
+          "end": 64,
+          "excerpt": "A concurrent outage also reduced demand during the intervention.",
+          "hypothesis_id": "intervention",
+          "relation": "opposes"
+        }
+      ],
+      "contradictions": []
+    }
+  ]
+}
