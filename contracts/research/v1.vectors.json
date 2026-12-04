@@ -1,15 +1,132 @@
 {
   "hash_profile": "UTF-8 fixture JSON with sorted ASCII keys, compact separators, no floats, no normalization",
-  "offset_vector": {"text": "A£β.", "start": 1, "end": 3, "excerpt": "£β"},
+  "offset_vector": {
+    "text": "A£β.",
+    "start": 1,
+    "end": 3,
+    "excerpt": "£β"
+  },
   "cases": [
-    {"name": "exact replay", "expected": "same job and receipt"},
-    {"name": "changed request digest with same work item", "expected": "conflict"},
-    {"name": "independent assignment with identical question", "expected": "distinct job"},
-    {"name": "wrong mission or assignment", "expected": "reject"},
-    {"name": "bad snapshot digest or offset", "expected": "reject"},
-    {"name": "budget excess", "expected": "reject"},
-    {"name": "partial coverage", "expected": "limited"},
-    {"name": "provider failure", "expected": "failed"},
-    {"name": "cancelled", "expected": "cancelled"}
-  ]
+    {
+      "name": "exact replay",
+      "expected": "same job and receipt"
+    },
+    {
+      "name": "changed request digest with same work item",
+      "expected": "conflict"
+    },
+    {
+      "name": "independent assignment with identical question",
+      "expected": "distinct job"
+    },
+    {
+      "name": "wrong mission or assignment",
+      "expected": "reject"
+    },
+    {
+      "name": "bad snapshot digest or offset",
+      "expected": "reject"
+    },
+    {
+      "name": "budget excess",
+      "expected": "reject"
+    },
+    {
+      "name": "partial coverage",
+      "expected": "limited"
+    },
+    {
+      "name": "provider failure",
+      "expected": "failed"
+    },
+    {
+      "name": "cancelled",
+      "expected": "cancelled"
+    }
+  ],
+  "wire_example": {
+    "request": {
+      "assignment_id": "assignment-1",
+      "authorization_ref": "2e9b4887b0f4d710ddd11eb3fb0b7968185a1f3e068f2d2d20ca2fb22be369f8",
+      "budget": {
+        "max_fetches": 0,
+        "max_llm_tokens": 0,
+        "max_search_calls": 0,
+        "max_seconds": 900,
+        "max_sources": 1,
+        "max_usd_micros": 0
+      },
+      "deadline": "2026-12-04T12:15:00.000000Z",
+      "mission_id": "offline-demo",
+      "objective_refs": [
+        "8d4bdfe42f3c5734208e8802704d8b8080dc38bf2e638632de8b45d0a4c4ae3f"
+      ],
+      "operation": "submit",
+      "proposal_sha256": "be9f53523f436f4ab1332527448f923b2b51d2de8cc6213318db145037542c79",
+      "questions": [
+        "Did the scheduled intervention lower peak demand?"
+      ],
+      "scope": {
+        "actions": [
+          "fixture.read"
+        ],
+        "classification": "internal",
+        "compartment": "local",
+        "egress": [],
+        "output_rights": "fixture",
+        "providers": [
+          "fixture"
+        ],
+        "resources": [
+          "f5f253d7290b2e0af78292b86750bfd88b42e6021c60543edc2e6afb10b7263a"
+        ],
+        "retention": "local-dossier"
+      },
+      "version": 1,
+      "work_item_id": "f5f253d7290b2e0af78292b86750bfd88b42e6021c60543edc2e6afb10b7263a"
+    },
+    "request_sha256": "33082543c9a89dc2a3228b21e527a4dfb04c4ec005c049a6fed0208d0976f589",
+    "result": {
+      "version": 1,
+      "operation": "result",
+      "mission_id": "offline-demo",
+      "assignment_id": "assignment-1",
+      "job_id": "f5f253d7290b2e0af78292b86750bfd88b42e6021c60543edc2e6afb10b7263a",
+      "request_sha256": "33082543c9a89dc2a3228b21e527a4dfb04c4ec005c049a6fed0208d0976f589",
+      "state": "completed",
+      "reason": "fixture read completed",
+      "manifest_sha256": "17b4404a1cf97c22aa9ce73dae13660113f73642f6fad8517d7193f8ca477c53",
+      "sources": [
+        {
+          "id": "source-1",
+          "text": "The trial observed lower peak demand during the intervention.",
+          "sha256": "a5d0b8000627d9d8a179bc16027458dd24e750f4a978ade60c0a5911d41aeb78",
+          "origin": "origin-1",
+          "rights": "fixture"
+        }
+      ],
+      "findings": [
+        {
+          "id": "finding-1",
+          "source_id": "source-1",
+          "start": 0,
+          "end": 61,
+          "excerpt": "The trial observed lower peak demand during the intervention.",
+          "hypothesis_id": "intervention",
+          "relation": "supports"
+        }
+      ],
+      "contradictions": [],
+      "receipt": {
+        "kind": "offline_fixture",
+        "actor": "fixture-adapter",
+        "sequence": 1,
+        "sources_used": 1,
+        "usage_known": true,
+        "started_at": "2026-12-04T12:00:00.000000Z",
+        "ended_at": "2026-12-04T12:00:00.000000Z",
+        "strategy_sha256": "c676c182671aca5ddaf2db2372b8afdf9cf074bc76338e3de4924686abf49558"
+      }
+    }
+  }
 }
