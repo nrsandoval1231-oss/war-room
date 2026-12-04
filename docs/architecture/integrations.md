@@ -6,6 +6,8 @@ The local mission and dossier flows have no dependency on any integration.
 
 | System | Allowed outbound intent | Valid inbound result | Authority and failure boundary |
 | --- | --- | --- | --- |
+| ARGUS | Bounded research assignment through the [research adapter](../research-institution/argus-adapter.md) | Candidate evidence, findings, contradictions and execution receipt | Independently operated research execution. Institutional validation and authorization remain local. |
+| ATHENA | Approved evidence-backed lesson proposal | Independent comparative evaluation and limitations | Local method or policy changes follow War Room eligibility and human governance. |
 | Orloom | Approved handoff for a specific implementation task, bound to the decision, destination, scope, expiry and idempotency key | Acceptance or rejection receipt and eventual execution evidence | Orloom independently authorizes execution. Pending, rejected and ambiguous handoffs leave the recommendation intact. |
 | Foxglove | Scoped verification request with an authorized immutable artifact and evaluation criteria | Independent report, reproducible check receipts, findings and coverage limitations | Foxglove has only the artifact access granted for the request. Output enters War Room as evidence pending validation. |
 | Monolith | Versioned knowledge export or import with classification, rights, provenance and correction status | Acknowledged version mapping, correction or imported candidate | Import requires quarantine and local eligibility review. A peer correction triggers revalidation of dependents. |
