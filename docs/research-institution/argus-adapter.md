@@ -111,20 +111,28 @@ implemented offline submit and terminal import profile. Live status, cancel,
 transport envelope, authoritative metering and authenticated receipts are
 extensions to this same interface. Agree shared vectors for those extensions
 with the ARGUS maintainer before any live implementation. The fixture receipt
-type carries no remote attestation. This profile uses `mission_id`,
-`assignment_id`, `proposal_sha256` and `work_item_id` to correlate a locally
-pinned assignment. It uses synthetic sources with a content digest, fixture
-origin and rights. The live profile adds explicit revision refs, acquisition
-time, source derivation and live receipt attestation. Implementations must
-use format validation in addition to the schema's UTC lexical pattern.
-Fixture timestamps use six fractional digits and a literal Z.
-Character offsets in fixture sources are
-zero-based Unicode code-point offsets with exclusive ends.
+type carries no remote attestation. The offline profile binds mission,
+assignment, objective and authorization references by ID, positive revision
+and SHA-256. Result references must match the submitted references. Sources
+include acquisition time, optional publication time and an ordered list of
+parent snapshot digests for derivation. Typed reason codes accompany the
+human-readable reason. Live status, cancellation, authenticated receipts and
+transport envelopes still require separate qualification.
+
+For fixture hashes, serialize JSON values using UTF-8, ASCII keys sorted by
+code point, compact separators, literal non-ASCII characters and literal
+slashes. Escape quotes, backslashes and control characters using the standard
+JSON escapes, with lowercase hex for remaining controls. Do not normalize
+Unicode. Accept integers only within the interoperable safe-integer range,
+and reject floats, duplicate keys and unpaired surrogates. Character offsets
+are zero-based Unicode code-point offsets with exclusive ends. Fixture
+timestamps use six fractional digits and a literal Z. Consumers must enable
+date-time format validation alongside the schema lexical pattern.
 
 For financial acquisition the ARGUS maintainer should evaluate OpenBB as a
-provider extension and compare it with direct official fetchers. Require
-provider source and license identifiers, availability timestamp and precision,
-vintage and observation period, and raw response hash. Reject any provider
-normalization that drops these fields unless the independent source snapshot
-can reconstruct them. The War Room laboratory consumes frozen data artifacts
-and owns no financial data retrieval connector.
+provider extension alongside direct official fetchers. Require provider source
+and license identifiers, availability timestamp and precision, vintage and
+observation period, and raw response hash. Reject any provider normalization
+that drops these fields unless the independent source snapshot can reconstruct
+them. The War Room laboratory consumes frozen data artifacts and owns no
+financial data retrieval connector.

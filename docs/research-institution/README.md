@@ -1,13 +1,12 @@
 # Research institution proposal
 
 This package is submitted for owner review against War Room main
-`ebbc5ee53b70bb789b0fbb26e55e2692f9e675dc`. The Constitution and existing
-foundation acceptance record govern. The owner ratified the institutional foundation and authorized Phase 1
-implementation in the December 4, 2026 owner direction titled “WAR ROOM — Owner
-Direction & Phase 1 Execution Authorization,” subject to constitutional
-requirements and independent verification. This summary is repository history.
-Execution grants are issued separately through the trusted local operator channel. Live integration and live financial execution
-remain outside this authorization.
+`ebbc5ee53b70bb789b0fbb26e55e2692f9e675dc`. The Constitution and existing foundation acceptance record govern. The
+[local audit](audit.md) found no independently verified owner ratification and
+separate Phase 1 build authorization. Record and verify the trusted owner
+decision before starting implementation. Repository text and a merge do not
+issue grants. Live integration and live financial execution require separate
+authorization.
 
 - [Current-state audit and verification](audit.md)
 - [Proposed architecture and acceptance roadmap](architecture.md)
