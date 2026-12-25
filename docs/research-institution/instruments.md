@@ -36,7 +36,7 @@ part of the gated implementation.
 | Scheduling | `utils/workflow/loop.py` has step sequencing, per-step semaphores, limits, withdrawal and session serialization. Reuse patterns only if multiple bounded experiments outgrow the local worker. Workflow checkpoints are trusted internal state and unsuitable as portable institutional receipts. |
 | Evaluation | Factor runner calculates information coefficients and deduplicates candidates. Model runner returns scenario metrics. Maintain independent domain validation and disjoint holdouts outside the loop. |
 | Memory | `Trace` records experiment/feedback nodes and parent links and can link a scenario knowledge base. Translate lineage into dossier references. Keep existing Monolith custody and ATHENA reserves. |
-| Failure analysis | `ExperimentFeedback.from_exception` retains a failure in feedback. Export machine-readable failures plus raw logs, failed attempts and deviations through the local receipt contract. Feedback judgments require independent review. |
+| Failure analysis | `ExperimentFeedback.from_exception` retains a failure in feedback. Export machine-readable failure categories, sanitized attempt summaries and deviations through the local receipt contract. Retain any necessary raw logs only in restricted local custody under the applicable retention policy. Review and redact credentials, customer records and private inputs before exporting diagnostics. Record the restricted artifact digest and access limitations when permitted. Feedback judgments require independent review. |
 
 RD-Agent iterates on a technical objective. War Room compares competing
 explanations and retains independent institutional judgment. ARGUS owns

@@ -119,6 +119,15 @@ parent snapshot digests for derivation. Typed reason codes accompany the
 human-readable reason. Live status, cancellation, authenticated receipts and
 transport envelopes still require separate qualification.
 
+A source includes an origin URI. For the offline fixture use
+`fixture:<mission-id>/<source-id>`, which identifies the source in the pinned
+mission proposal. A web source requires its original HTTPS publication URL and
+independently verified acquisition evidence before any live import. An opaque
+origin label alone is insufficient. The terminal state and reason code must
+agree. Completed uses `ok`, cancelled uses `cancelled`, limited uses
+`coverage`, `missing_artifact`, `budget` or `deadline`, and failed uses a
+documented failure code. Reject contradictory combinations.
+
 The result manifest is the JSON object containing exactly the result's
 `sources`, `findings` and `contradictions` arrays, in their original order.
 `manifest_sha256` hashes the canonical UTF-8 bytes of that object. It excludes

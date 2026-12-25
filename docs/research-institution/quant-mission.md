@@ -80,8 +80,11 @@ availability, universe completeness or reproducibility within data terms.
   family-adjusted 95% lower confidence bound above zero, obtained from
   paired month-level loss differentials using a prespecified moving-block
   bootstrap (initial proposal six-month blocks and 5,000 seeded draws).
-  Use Holm-adjusted tests across the four comparisons or simultaneous
-  intervals under a frozen procedure. Report validation/measurement effect,
+  Use simultaneous lower bounds across the four comparisons under a frozen
+  Bonferroni procedure. For each paired circular moving-block bootstrap draw,
+  recompute the relative effect. The lower bound is the 1.25th percentile
+  across draws for each comparison, giving a family-wise 95% one-sided bound
+  under the prespecified bootstrap approximation. Report validation/measurement effect,
   intervals, effective sample size, errors, and missingness. An independent
   reviewer approves power/precision based only on discovery before freeze.
   Low power, unstable estimates or insufficient coverage produce

@@ -241,7 +241,8 @@
               "origin",
               "rights",
               "acquired_at",
-              "derivation"
+              "derivation",
+              "origin_uri"
             ],
             "properties": {
               "id": {
@@ -271,6 +272,10 @@
                 "items": {
                   "$ref": "#/$defs/digest"
                 }
+              },
+              "origin_uri": {
+                "type": "string",
+                "pattern": "^(https://[^\\s/?#]+[^\\s]*|fixture:[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9][A-Za-z0-9_.-]*)(?![\\s\\S])"
               }
             }
           },
@@ -416,7 +421,104 @@
             "cancelled"
           ]
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "completed"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reason_code": {
+                "enum": [
+                  "ok"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "cancelled"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reason_code": {
+                "enum": [
+                  "cancelled"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "limited"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reason_code": {
+                "enum": [
+                  "coverage",
+                  "missing_artifact",
+                  "budget",
+                  "deadline"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "failed"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reason_code": {
+                "enum": [
+                  "scope",
+                  "budget",
+                  "deadline",
+                  "provider",
+                  "missing_artifact",
+                  "unsupported_version",
+                  "conflict",
+                  "access_denied",
+                  "internal_error"
+                ]
+              }
+            }
+          }
+        }
+      ]
     },
     "ref": {
       "type": "object",
