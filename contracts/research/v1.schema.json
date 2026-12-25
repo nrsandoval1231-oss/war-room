@@ -141,27 +141,33 @@
           "properties": {
             "max_seconds": {
               "type": "integer",
-              "minimum": 1
+              "minimum": 1,
+              "maximum": 9007199254740991
             },
             "max_search_calls": {
               "type": "integer",
-              "minimum": 0
+              "minimum": 0,
+              "maximum": 9007199254740991
             },
             "max_fetches": {
               "type": "integer",
-              "minimum": 0
+              "minimum": 0,
+              "maximum": 9007199254740991
             },
             "max_sources": {
               "type": "integer",
-              "minimum": 0
+              "minimum": 0,
+              "maximum": 9007199254740991
             },
             "max_llm_tokens": {
               "type": "integer",
-              "minimum": 0
+              "minimum": 0,
+              "maximum": 9007199254740991
             },
             "max_usd_micros": {
               "type": "integer",
-              "minimum": 0
+              "minimum": 0,
+              "maximum": 9007199254740991
             }
           }
         },
@@ -267,7 +273,8 @@
                 }
               }
             }
-          }
+          },
+          "uniqueItems": true
         },
         "findings": {
           "type": "array",
@@ -292,11 +299,13 @@
               },
               "start": {
                 "type": "integer",
-                "minimum": 0
+                "minimum": 0,
+                "maximum": 9007199254740991
               },
               "end": {
                 "type": "integer",
-                "minimum": 1
+                "minimum": 1,
+                "maximum": 9007199254740991
               },
               "excerpt": {
                 "type": "string",
@@ -313,7 +322,8 @@
                 ]
               }
             }
-          }
+          },
+          "uniqueItems": true
         },
         "contradictions": {
           "type": "array",
@@ -339,7 +349,8 @@
                 "minLength": 1
               }
             }
-          }
+          },
+          "uniqueItems": true
         },
         "receipt": {
           "type": "object",
@@ -366,7 +377,8 @@
             },
             "sources_used": {
               "type": "integer",
-              "minimum": 0
+              "minimum": 0,
+              "maximum": 9007199254740991
             },
             "usage_known": {
               "const": true
@@ -420,7 +432,8 @@
         },
         "revision": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "maximum": 9007199254740991
         },
         "sha256": {
           "$ref": "#/$defs/digest"

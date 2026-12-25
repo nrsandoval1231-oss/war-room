@@ -7,11 +7,17 @@ bindings used elsewhere in War Room.
 
 | Required manifest field | Meaning |
 | --- | --- |
-| `protocol_version`, `capability_ref`, `owner`, `operations` | Version, exact manifest ref, accountable maintainer, unique typed operation IDs |
+| `protocol_version`, `capability_id`, `capability_revision`, `owner`, `operations` | Version, capability ID and revision, accountable maintainer, unique typed operation IDs |
 | `input_schema_ref`, `datasets`, `methods` | Per-operation schema digests, required input roles with access and temporal constraints, approved protocol templates and falsifiers |
 | `instrument_ref`, `dependencies`, `licenses` | Entry point or immutable image, executable and lock digests, software and data terms including rights for derived artifacts |
 | `resources`, `restrictions` | CPU, memory, storage, runtime and spending ceilings, classification, filesystem and egress, credentials and allowed output destinations |
 | `output_schema_ref`, `verification`, `limitations` | Output media types and digests, verification and reproducibility tolerances, known validity and applicability limits |
+
+The manifest contains its capability ID and revision and excludes its own
+digest. The registry computes the digest of the complete canonical manifest
+and stores the resulting ID, revision and digest reference separately.
+Experiments pin that external reference. A changed manifest requires a new
+revision and registry admission.
 
 An experiment commissions one named operation under pinned assignment,
 grant, experiment and manifest refs. The gateway intersects all scopes

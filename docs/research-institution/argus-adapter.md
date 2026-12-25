@@ -119,6 +119,15 @@ parent snapshot digests for derivation. Typed reason codes accompany the
 human-readable reason. Live status, cancellation, authenticated receipts and
 transport envelopes still require separate qualification.
 
+The result manifest is the JSON object containing exactly the result's
+`sources`, `findings` and `contradictions` arrays, in their original order.
+`manifest_sha256` hashes the canonical UTF-8 bytes of that object. It excludes
+the digest itself, receipt, state and correlation fields. Source digests hash
+the UTF-8 bytes of the exact source text. Reject duplicate source and finding
+IDs even when the objects differ. Resolve each finding and contradiction
+against the unique IDs within the same result. Schema array uniqueness alone
+cannot establish ID uniqueness.
+
 For fixture hashes, serialize JSON values using UTF-8, ASCII keys sorted by
 code point, compact separators, literal non-ASCII characters and literal
 slashes. Escape quotes, backslashes and control characters using the standard
