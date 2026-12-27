@@ -33,7 +33,8 @@ class QuantTests(unittest.TestCase):
                     capture_output=True, text=True, check=True,
                 )
                 report = json.loads(result.stdout)
-                self.assertEqual(report["status"], "measured")
+                self.assertEqual(report["status"], "synthetic_only")
+                self.assertEqual(report["metrics"]["measurement"]["status"], "measured")
                 self.assertEqual(report["dossier_sha256"], seal)
 
     def test_signal_and_null_replays(self):

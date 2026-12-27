@@ -4,7 +4,7 @@ Factory Reset Sprint 007 integrated the strict research adapter contract from [#
 
 The kernel binds mission and assignment references, validates fixture receipts and preserves local decisions in a private POSIX SQLite ledger. The current fixture verifier accepts untransformed fixture sources only. Live research transport, empirical quantitative admission, independent dossier adjudication and execution authority remain unqualified.
 
-Sprint 007 local verification on December 27, 2026 passed 13 kernel tests, 5 quant tests, contract and mission validators, and the foundation link and acceptance-matrix checks. See [kernel evidence](docs/research-institution/kernel-evidence.md) and [quant evidence](docs/research-institution/quant-execution.md) for historical author measurements and limits. Exact-head hosted CI and independent review are recorded on the integration PR.
+Sprint 007 local verification on December 27, 2026 passed 13 kernel tests, 6 quant tests, contract and mission validators, and the foundation link and acceptance-matrix checks. See [kernel evidence](docs/research-institution/kernel-evidence.md) and [quant evidence](docs/research-institution/quant-execution.md) for historical author measurements and limits. Exact-head hosted CI and independent review remain pending on the integration PR.
 
 ## Next action
 
