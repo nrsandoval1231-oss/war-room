@@ -48,7 +48,10 @@
           "text": "Candidate source: Henry Hub observations require an independently checked release-vintage archive.",
           "sha256": "0d0fd6012a7071ac6bfc4c1aa243840a58790d6c773c3b31ce083fe69504f5e0",
           "origin": "origin-1",
-          "rights": "fixture"
+          "rights": "fixture",
+          "acquired_at": "2026-12-04T00:00:00.000000Z",
+          "derivation": [],
+          "origin_uri": "fixture:distributed-generation/source-1"
         }
       ],
       "findings": [
@@ -73,7 +76,10 @@
           "text": "Admission gap: a date-effective universe with delisting-inclusive returns and a sealed measurement reserve is unavailable.",
           "sha256": "fac1c21cf0735ce3df03fbd99655712959726f2e6f4ac3f9e8f5de9a385c003c",
           "origin": "origin-2",
-          "rights": "fixture"
+          "rights": "fixture",
+          "acquired_at": "2026-12-04T00:00:00.000000Z",
+          "derivation": [],
+          "origin_uri": "fixture:distributed-generation/source-2"
         }
       ],
       "findings": [

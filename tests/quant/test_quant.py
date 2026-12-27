@@ -1,10 +1,41 @@
+import json
+import os
+import subprocess
+import sys
+import tempfile
 import unittest
+from datetime import datetime, timezone
+from pathlib import Path
 
 from laboratories.quant import execute, synthetic_panel
 from warroom.research import digest
 
 
 class QuantTests(unittest.TestCase):
+    @unittest.skipUnless(hasattr(os, "getuid"), "Kernel requires POSIX private permissions")
+    def test_bundled_dossier_runs_both_cli_modes(self):
+        from warroom.kernel import Kernel
+        from warroom.research import read_json
+
+        proposal = read_json("missions/examples/quant-pilot.json")
+        with tempfile.TemporaryDirectory() as directory:
+            kernel = Kernel(directory, clock=lambda: datetime(2026, 12, 4, tzinfo=timezone.utc))
+            mission_id = proposal["id"]
+            kernel.grant(mission_id, kernel.submit(proposal)["proposal_sha256"])
+            self.assertTrue(kernel.run(mission_id)["outcome"].startswith("completed"))
+            seal = kernel.dossier_digest(mission_id)
+            kernel.allow_read(mission_id, seal)
+            exported = Path(directory) / "export.json"
+            exported.write_text(json.dumps(kernel.export(mission_id)), encoding="utf8")
+            for mode in ("signal", "null"):
+                result = subprocess.run(
+                    [sys.executable, "-m", "laboratories.quant", "--dossier", str(exported), "--synthetic", mode],
+                    capture_output=True, text=True, check=True,
+                )
+                report = json.loads(result.stdout)
+                self.assertEqual(report["status"], "measured")
+                self.assertEqual(report["dossier_sha256"], seal)
+
     def test_signal_and_null_replays(self):
         signal = synthetic_panel("a" * 64, signal=True)
         result = execute(signal)
