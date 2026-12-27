@@ -15,7 +15,7 @@ War Room is a research institution for discovery, strategic intelligence and evi
 
 ## Verify
 
-- Run `python scripts/verify_foundation.py`.
+- Run `python scripts/verify_foundation.py`, `python contracts/validate.py`, `python missions/validate.py`, and `python -m unittest discover -s tests -v` on POSIX. Install `requirements-quant.txt` and run `python -m unittest discover -s tests/quant -v` for the quantitative pilot.
 
 ## Safety
 

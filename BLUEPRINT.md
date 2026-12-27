@@ -18,7 +18,7 @@ deterministic process when its qualification and independence rules allow it.
 | Governance | Delegation, policy versions, spending rules, approvals, revocations | Authenticated human principals and policy snapshots |
 | Chief of Staff | Mission intake, plan, team selection, convergence and escalation | Governance grants, mode profile, expertise and independence criteria |
 | Orchestrator | Lifecycle, deadlines, budgets, dispatch, checkpointing, receipts | Pure domain rules, transactions, policy enforcement through ports |
-| Investigation and verification | Source capture, claims, tests, review and provenance | Mission-scoped read capabilities and recorded evidence |
+| Investigation and verification | Commissioning research, institutional claims, tests, review and evidence eligibility | Versioned ARGUS research adapter, offline fixture adapter, approved laboratory capabilities and independent review |
 | Deliberation and synthesis | Material disagreement, follow-up requests, qualified recommendations | Versioned evidence graph and separate researcher and reviewer assignments |
 | Knowledge custody | Reviewable promotion, retrieval, corrections, sensitivity and retention | Durable provenance, governance and independent verification |
 | Evaluation | Frozen cases, outcome comparison, uncertainty, cost and failure analysis | Redacted reproducible dossier exports and permission to use them |
@@ -31,6 +31,15 @@ a bounded request and returns data or a typed failure. Adapters cannot directly
 mutate mission state or approve their own requests. The action gateway
 mediates every privileged operation, including persistence promotion and handoff.
 The [threat model](SECURITY.md) specifies trust transitions and incident controls.
+
+War Room owns research programs, mission authorization, competing hypotheses,
+experimental protocols, institutional conclusions and knowledge eligibility.
+ARGUS operates independently and owns general discovery, retrieval,
+extraction, corroboration and research synthesis. Laboratories supply
+registered domain experiments. The application coordinates the institutional
+lifecycle using one ledger and bounded work assignments. The
+[proposed responsibility matrix](docs/research-institution/architecture.md)
+allocates ecosystem duties and review gates.
 
 ## Mission and artifact flow
 
@@ -87,7 +96,11 @@ Phase 1 starts with one local worker and a transactional local ledger. Python
 and SQLite are proposed defaults with no wire dependency. A graph database,
 vector store, cluster, persistent personas, live integrations and command
 center are outside the first kernel. Research staff and owner can use the
-institution without ecosystem connectivity.
+institution without ecosystem connectivity. The
+[research port](docs/research-institution/argus-adapter.md) uses deterministic
+local responses from frozen fixtures during Phase 1. Domain instruments enter
+through the [laboratory manifest](docs/research-institution/laboratory.md)
+at the experiment gate.
 
 ## Evolution and verification
 

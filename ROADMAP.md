@@ -14,3 +14,9 @@
 
 Only Phase 0 is in scope for this change. Advancement requires an owner decision
 supported by evaluation and security evidence.
+
+The [research institution proposal](docs/research-institution/README.md)
+adds a source audit, adapter and capability specifications, and a
+[quantitative mission protocol](docs/research-institution/quant-mission.md).
+Its review increments preserve the ratification, build, experiment and
+live-integration gates above.
