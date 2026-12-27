@@ -2,7 +2,7 @@
 
 War Room is a research institution for discovery, strategic intelligence, and
 evidence-backed decisions. This repository contains its proposed institutional
-foundation and deterministic verification tooling.
+foundation, deterministic verification tooling, a private offline SQLite research kernel and a separate synthetic quantitative pilot.
 
 Start with the [Constitution](CONSTITUTION.md), [Blueprint](BLUEPRINT.md),
 [Roadmap](ROADMAP.md), and [Foundation status](FOUNDATION-STATUS.md).

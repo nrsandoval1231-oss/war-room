@@ -28,6 +28,8 @@ a review item. SQLite backups in the tests demonstrate readability and
 seal preservation, with production recovery and stale-copy fencing
 outside that evidence.
 
+The current offline fixture verifier accepts only source URIs scoped to the mission and source ID, acquisition times no later than the receipt, and empty derivation lists. Derived sources and live transports require separate verification.
+
 The fixture integrity verifier checks linkage, digests, excerpt boundaries
 and metering. It provides neither empirical adjudication nor independent
 acceptance of this implementation. Appoint two independent dossier readers

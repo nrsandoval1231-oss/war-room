@@ -1,13 +1,11 @@
 # war-room status
 
-Reviewed [ebbc5ee53b](https://github.com/nrsandoval1231-oss/war-room/commit/ebbc5ee53b70bb789b0fbb26e55e2692f9e675dc) on December 26, 2026. The default branch contains the following references.
+Factory Reset Sprint 007 integrated the strict research adapter contract from [#3](https://github.com/nrsandoval1231-oss/war-room/pull/3), the offline SQLite kernel from [#4](https://github.com/nrsandoval1231-oss/war-room/pull/4), and the bounded synthetic quantitative pilot from [#5](https://github.com/nrsandoval1231-oss/war-room/pull/5). The original foundation audit remains in [Foundation status](FOUNDATION-STATUS.md).
 
-[CONSTITUTION.md](CONSTITUTION.md) · [BLUEPRINT.md](BLUEPRINT.md) · [FOUNDATION-STATUS.md](FOUNDATION-STATUS.md) · [ROADMAP.md](ROADMAP.md)
+The kernel binds mission and assignment references, validates fixture receipts and preserves local decisions in a private POSIX SQLite ledger. The current fixture verifier accepts untransformed fixture sources only. Live research transport, empirical quantitative admission, independent dossier adjudication and execution authority remain unqualified.
 
-Open work excluded from this snapshot — [#5](https://github.com/nrsandoval1231-oss/war-room/pull/5), [#4](https://github.com/nrsandoval1231-oss/war-room/pull/4), [#3](https://github.com/nrsandoval1231-oss/war-room/pull/3).
-
-Local `python scripts/verify_foundation.py` passed the Markdown reference and acceptance matrix checks. No runtime tests were run.
+Sprint 007 local verification on December 27, 2026 passed 13 kernel tests, 5 quant tests, contract and mission validators, and the foundation link and acceptance-matrix checks. See [kernel evidence](docs/research-institution/kernel-evidence.md) and [quant evidence](docs/research-institution/quant-execution.md) for historical author measurements and limits. Exact-head hosted CI and independent review are recorded on the integration PR.
 
 ## Next action
 
-Check [CONSTITUTION.md](CONSTITUTION.md) against the verified revision before relying on its claims. Review the [mission](MISSION.md) before starting a new assignment.
+Review [MISSION.md](MISSION.md) and the [research adapter profile](docs/research-institution/argus-adapter.md) before authorizing a live adapter or empirical study. Preserve independent review and the no-execution boundary.
