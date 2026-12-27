@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from warroom.kernel import Kernel, structural_review
-from warroom.research import VALIDATE, digest, encode, read_json, verify_result
+from warroom.research import VALIDATE, check_canonical, digest, encode, read_json, verify_result
 
 
 class KernelTests(unittest.TestCase):
@@ -135,6 +135,28 @@ class KernelTests(unittest.TestCase):
             ("deadline", "2026-02-30T12:15:00.000000Z"),
         ):
             self.assertFalse(VALIDATE.is_valid({**request, key: invalid}))
+
+    def test_canonical_profile_rejects_nonportable_values(self):
+        for value in (1.5, float("nan"), 9007199254740992, {"é": 1}, {"value": "\ud800"}):
+            with self.assertRaises((ValueError, UnicodeError)):
+                check_canonical(value)
+        self.assertEqual(encode({"value": 9007199254740991}), '{"value":9007199254740991}')
+
+    def test_reject_invalid_fixture_state_and_source_provenance(self):
+        self.proposal["fixture"][0]["state"] = "unknown"
+        with self.assertRaisesRegex(ValueError, "terminal state"):
+            self.kernel.submit(self.proposal)
+        example = read_json("contracts/research/v1.vectors.json")["wire_example"]
+        for key, value in (
+            ("origin_uri", "fixture:other-mission/source-1"),
+            ("acquired_at", "2099-01-01T00:00:00.000000Z"),
+            ("derivation", ["0" * 64]),
+        ):
+            result = copy.deepcopy(example["result"])
+            result["sources"][0][key] = value
+            result["manifest_sha256"] = digest({k: result[k] for k in ("sources", "findings", "contradictions")})
+            with self.assertRaises(ValueError):
+                verify_result(example["request"], result, {"intervention"})
 
     def test_public_ledger_refused(self):
         with tempfile.TemporaryDirectory() as fresh:

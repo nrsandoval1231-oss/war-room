@@ -54,6 +54,10 @@ def validate_proposal(proposal):
     for payload in fixture:
         if not isinstance(payload, dict) or set(payload) != FIXTURE_FIELDS:
             raise ValueError("Invalid fixture record")
+        if payload["state"] not in ("completed", "limited", "failed", "cancelled"):
+            raise ValueError("Unsupported fixture terminal state")
+        if not isinstance(payload["reason"], str) or not payload["reason"].strip():
+            raise ValueError("Fixture reason is required")
         if any(not isinstance(payload[key], list) or len(payload[key]) > 100 for key in ("sources", "findings", "contradictions")):
             raise ValueError("Fixture exceeds record bounds")
     scope = proposal["scope"]

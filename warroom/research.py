@@ -23,6 +23,30 @@ def check_utc_timestamp(value):
 VALIDATE = Draft202012Validator(SCHEMA, format_checker=FORMAT)
 
 
+def check_canonical(value):
+    """Reject values outside the shared canonical JSON profile."""
+    if value is None or type(value) is bool:
+        return
+    if type(value) is int:
+        if abs(value) > 9007199254740991:
+            raise ValueError("Integer exceeds canonical safe range")
+        return
+    if type(value) is str:
+        value.encode("utf-8", errors="strict")
+        return
+    if type(value) is list:
+        for item in value:
+            check_canonical(item)
+        return
+    if type(value) is dict:
+        for key, item in value.items():
+            if type(key) is not str or not key.isascii():
+                raise ValueError("Canonical object keys must be ASCII strings")
+            check_canonical(item)
+        return
+    raise ValueError("Unsupported canonical JSON value")
+
+
 def encode(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
 
@@ -48,11 +72,13 @@ def read_json(path):
     with Path(path).open(encoding="utf-8") as stream:
         if Path(path).stat().st_size > 1_000_000:
             raise ValueError("Input exceeds the 1 MB local size limit")
-        return json.load(stream, object_pairs_hook=unique_pairs, parse_constant=invalid_constant)
+        value = json.load(stream, object_pairs_hook=unique_pairs, parse_constant=invalid_constant)
+        return value
 
 
 def fixture_result(request, record, timestamp):
     """Materialize a frozen response. The adapter performs no discovery or I/O."""
+    check_canonical(request)
     VALIDATE.validate(request)
     sources = record["sources"]
     findings = record["findings"]
@@ -73,6 +99,8 @@ def fixture_result(request, record, timestamp):
 
 
 def verify_result(request, result, hypotheses):
+    check_canonical(request)
+    check_canonical(result)
     VALIDATE.validate(request)
     VALIDATE.validate(result)
     if (
@@ -95,6 +123,13 @@ def verify_result(request, result, hypotheses):
     if len(sources) != len(result["sources"]) or len(findings) != len(result["findings"]):
         raise ValueError("Duplicate research identifiers")
     for source in sources.values():
+        if source["acquired_at"] > receipt["ended_at"]:
+            raise ValueError("Source acquisition exceeds receipt time")
+        if receipt["kind"] == "offline_fixture" and (
+            source["origin_uri"] != f"fixture:{request['mission_ref']['id']}/{source['id']}"
+            or source["derivation"]
+        ):
+            raise ValueError("Invalid fixture source origin or derivation")
         if sha(source["text"]) != source["sha256"] or source["rights"] != request["scope"]["output_rights"]:
             raise ValueError("Invalid source digest or output rights")
     for finding in findings.values():
