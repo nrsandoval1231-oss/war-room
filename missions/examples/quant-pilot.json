@@ -1,0 +1,93 @@
+{
+  "id": "distributed-generation",
+  "question": "Do publicly available gas prices, electricity demand and infrastructure investment predict distributed-generation equity returns?",
+  "hypotheses": [
+    {
+      "id": "null",
+      "statement": "None of the inputs improves forecasts after conditioning on market controls.",
+      "falsifier": "An independently reproduced measurement result passes the prespecified forecast gate."
+    },
+    {
+      "id": "gas",
+      "statement": "Point-in-time Henry Hub observations improve forecasts.",
+      "falsifier": "An adequately powered interval excludes the registered minimum improvement."
+    },
+    {
+      "id": "load",
+      "statement": "Point-in-time electricity demand improves forecasts.",
+      "falsifier": "An adequately powered interval excludes the registered minimum improvement."
+    },
+    {
+      "id": "infrastructure",
+      "statement": "Available infrastructure investment disclosures improve forecasts.",
+      "falsifier": "An adequately powered interval excludes the registered minimum improvement."
+    },
+    {
+      "id": "joint",
+      "statement": "The registered predictor families jointly improve forecasts.",
+      "falsifier": "An adequately powered interval excludes the registered minimum improvement."
+    }
+  ],
+  "protocol": {
+    "method": "Fixed ridge, expanding past-only train window and paired monthly block bootstrap",
+    "controls": "Market-only ridge and trailing mean; three temporally separated reserves",
+    "criterion": "Measurement relative MSE reduction at least 2% and adjusted lower bound above zero"
+  },
+  "scope": {
+    "max_sources_per_assignment": 1,
+    "grant_seconds": 900,
+    "allow_limited": true
+  },
+  "fixture": [
+    {
+      "state": "limited",
+      "reason": "No empirical panel admitted",
+      "sources": [
+        {
+          "id": "source-1",
+          "text": "Candidate source: Henry Hub observations require an independently checked release-vintage archive.",
+          "sha256": "0d0fd6012a7071ac6bfc4c1aa243840a58790d6c773c3b31ce083fe69504f5e0",
+          "origin": "origin-1",
+          "rights": "fixture"
+        }
+      ],
+      "findings": [
+        {
+          "id": "finding-1",
+          "source_id": "source-1",
+          "start": 0,
+          "end": 98,
+          "excerpt": "Candidate source: Henry Hub observations require an independently checked release-vintage archive.",
+          "hypothesis_id": "gas",
+          "relation": "context"
+        }
+      ],
+      "contradictions": []
+    },
+    {
+      "state": "limited",
+      "reason": "No empirical panel admitted",
+      "sources": [
+        {
+          "id": "source-2",
+          "text": "Admission gap: a date-effective universe with delisting-inclusive returns and a sealed measurement reserve is unavailable.",
+          "sha256": "fac1c21cf0735ce3df03fbd99655712959726f2e6f4ac3f9e8f5de9a385c003c",
+          "origin": "origin-2",
+          "rights": "fixture"
+        }
+      ],
+      "findings": [
+        {
+          "id": "finding-2",
+          "source_id": "source-2",
+          "start": 0,
+          "end": 122,
+          "excerpt": "Admission gap: a date-effective universe with delisting-inclusive returns and a sealed measurement reserve is unavailable.",
+          "hypothesis_id": "joint",
+          "relation": "context"
+        }
+      ],
+      "contradictions": []
+    }
+  ]
+}
