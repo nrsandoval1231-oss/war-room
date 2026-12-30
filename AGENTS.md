@@ -1,5 +1,7 @@
 # War Room
 
+When stuck, uncertain, or recovering from context loss, reread the canonical PRD (or the governing mission or specification if no PRD exists), confirm the intended outcome and acceptance criteria, then continue within the approved scope.
+
 ## What this is
 
 War Room is a research institution for discovery, strategic intelligence and evidence-backed decisions. This repository contains its foundation and deterministic verification, without live execution authority.
